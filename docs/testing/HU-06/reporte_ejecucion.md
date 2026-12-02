@@ -32,5 +32,5 @@
 ## Observaciones
 
 - 11/11 casos PASSED.
-- El router `tarifario_router` está registrado en `main.py` y su exposición se valida en OpenAPI (DEF-03 corregido e integrado en `development`).
+- El router `tarifario_router` está registrado en `main.py` y su exposición se valida en OpenAPI (DEF-03 corregido, integrado y revalidado).
 - La implementación no expone eliminación de tarifario ni de métodos de pago; la regla de no-eliminación en uso no aplica al contrato actual.

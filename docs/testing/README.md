@@ -28,6 +28,6 @@ venv\Scripts\python.exe docs\testing\generar_reportes.py
 
 El entorno original `.venv` (Python 3.14.3) presentó incompatibilidad con SQLAlchemy 2.0.30 (DEF-01). Para ejecutar las pruebas se utilizó Python 3.12.10.
 
-La ejecución inicial documentó los defectos encontrados. Posteriormente se corrigieron e integraron en `development` DEF-03, DEF-04 y DEF-05, con sus pruebas de regresión (HU-06 11/11 y HU-11 15/15).
+La ejecución inicial documentó los defectos encontrados. Posteriormente se corrigieron, integraron en `development` y revalidaron DEF-03, DEF-04 y DEF-05, con sus pruebas de regresión (HU-06 11/11 y HU-11 15/15).
 
 Estado actual: **285 casos → 282 PASSED, 3 FAILED**. Los fallos corresponden a DEF-02 (HU-01), DEF-06 y DEF-08 (HU-22). Siguen pendientes DEF-01, DEF-02, DEF-06, DEF-07 (cierre automático por plazo) y DEF-08.

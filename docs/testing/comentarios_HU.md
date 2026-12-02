@@ -1,7 +1,7 @@
 # Comentarios por HU y movimiento de tarjetas
 
 - **Fecha:** 2026-12-02
-- **Rama:** `qa/HU-22` (creada desde `development`)
+- **Rama:** `qa/HU-06-HU-11` (actualizada con `development` tras integrar #77)
 - **Evidencia general:** `docs/testing/resumen_general.md` y `docs/testing/defectos.md`
 
 ## Movimiento de tarjetas
@@ -10,10 +10,10 @@
 |---------|---------|--------|
 | HU-02, HU-03, HU-04, HU-14, HU-15, HU-16, HU-17, HU-18, HU-20 | **Done** | Suite completa en verde |
 | HU-01 | **To-Do** | Falla RN-09 (DEF-02) |
-| HU-06 | **Done** | DEF-03 corregido e integrado en `development`; 11/11 pruebas aprobadas |
+| HU-06 | **Done** | DEF-03 corregido, integrado y revalidado; 11/11 pruebas aprobadas |
 | HU-08 | **Done** | 25/25 PASSED; solo observaciones no bloqueantes |
 | HU-09 | **Done** | 30/30 PASSED; solo observaciones no bloqueantes |
-| HU-11 | **Done** | DEF-03, DEF-04 y DEF-05 corregidos e integrados; 15/15 pruebas aprobadas |
+| HU-11 | **Done** | DEF-03, DEF-04 y DEF-05 corregidos, integrados y revalidados; 15/15 pruebas aprobadas |
 | HU-22 | **To-Do / En revisión** | 19/21 PASSED; DEF-06 (pago/MOD-07), DEF-07 (cierre por plazo) y DEF-08 (422 vs 409) |
 | Entorno / CI (si existe) | **To-Do** | DEF-01: `.venv` Python 3.14 no colecta la suite |
 
@@ -62,12 +62,12 @@ Sin defectos detectados. Pasa a Done.
 ```markdown
 Resultado QA: 11/11 PASSED.
 
-Corrección integrada en `development`:
+Corrección integrada en `development` y revalidada por QA:
 - Se registró `tarifario_router` en `main.py`.
 - Se agregó la inicialización de HU-06.
 - Se verificó el registro de sus endpoints en OpenAPI mediante una prueba de integración.
 
-Estado: corregida, integrada y validada. Pasa a Done.
+Estado: corregida, integrada y revalidada. Pasa a Done.
 ```
 
 ## HU-08 — Registro e inicio de sesión con JWT
@@ -101,14 +101,14 @@ Sin defectos bloqueantes. Pasa a Done.
 ```markdown
 Resultado QA: 15/15 PASSED.
 
-Correcciones integradas en `development`:
+Correcciones integradas en `development` y revalidadas por QA:
 - DEF-03: se registró `vehiculos.router` en `main.py` y se valida en OpenAPI.
 - DEF-04: el PUT conserva el kilometraje cuando el campo no se envía.
 - DEF-05: se validó el índice único parcial de placas activas en SQLite.
 
-Evidencia: `docs/testing/HU-11/reporte_ejecucion.md` y `docs/testing/evidencias/logs/HU-11.log`.
+Evidencia: `docs/testing/HU-11/reporte_ejecucion.md`, `docs/testing/evidencias/logs/HU-11.log` y `reverificacion_HU-06_HU-11.log`.
 
-Estado: corregida, integrada y validada. Pasa a Done.
+Estado: corregida, integrada y revalidada. Pasa a Done.
 ```
 
 ## HU-14 — Gestión de proveedores

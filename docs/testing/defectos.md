@@ -3,7 +3,7 @@
 - **Fecha:** 2026-12-02
 - **Responsable:** Gestión de Integración y Testing
 - **Alcance:** HU-01, HU-02, HU-03, HU-04, HU-06, HU-08, HU-09, HU-11, HU-14, HU-15, HU-16, HU-17, HU-18, HU-20 y HU-22
-- **Nota:** este reporte conserva los hallazgos originales del QA e incorpora el seguimiento posterior. Las correcciones de DEF-03, DEF-04 y DEF-05 ya están integradas en `development`; DEF-01, DEF-02, DEF-06, DEF-07 y DEF-08 siguen pendientes.
+- **Nota:** este reporte conserva los hallazgos originales del QA e incorpora el seguimiento posterior. Las correcciones de DEF-03, DEF-04 y DEF-05 ya están integradas en `development` y fueron revalidadas por QA el 2026-12-02. DEF-01, DEF-02, DEF-06, DEF-07 y DEF-08 siguen pendientes.
 
 ## Resumen
 
@@ -11,9 +11,9 @@
 |----|-----------|------|----|--------|-----------|
 | DEF-01 | Alta | Entorno / CI | Transversal | `.venv` con Python 3.14 no puede colectar la suite | `evidencias/logs/entorno_python314.log` |
 | DEF-02 | Alta | Funcional / Regla de negocio | HU-01 | Se elimina un rol en uso porque `contar_usuarios_activos` retorna 0 (RN-09) | `evidencias/logs/HU-01.log` |
-| DEF-03 | Alta | Integración | HU-06 / HU-11 | Routers no registrados en `main.py` | Corregido e integrado; prueba OpenAPI |
-| DEF-04 | Media | Integridad de datos | HU-11 | `PUT` sin `kilometraje` sobrescribía el valor a 0 | Corregido e integrado; regresión |
-| DEF-05 | Media | Persistencia | HU-11 | Unicidad de placa activa mediante índice parcial SQLite | Validado e integrado |
+| DEF-03 | Alta | Integración | HU-06 / HU-11 | Routers no registrados en `main.py` | Corregido, integrado y revalidado; `reverificacion_HU-06_HU-11.log` |
+| DEF-04 | Media | Integridad de datos | HU-11 | `PUT` sin `kilometraje` sobrescribía el valor a 0 | Corregido, integrado y revalidado; `reverificacion_defectos_HU-06_HU-11.log` |
+| DEF-05 | Media | Persistencia | HU-11 | Unicidad de placa activa mediante índice parcial SQLite | Validado, integrado y revalidado; `reverificacion_HU-06_HU-11.log` |
 | DEF-06 | Alta | Integración / Contrato | HU-22 | El cierre no expone `estadoPago` ni solicita a MOD-07 la liberación/captura | `evidencias/logs/HU-22.log` |
 | DEF-07 | Alta | Funcional / Regla de negocio | HU-22 | No se implementa el cierre automático por vencimiento del plazo | Revisión de código/configuración |
 | DEF-08 | Media | Contrato | HU-22 | Estado no cerrable: la HU espera 422 y la implementación responde 409 | `evidencias/logs/HU-22.log` |
@@ -71,9 +71,10 @@
 - **Severidad original:** Alta
 - **HU:** HU-06 y HU-11
 - **Componente:** `main.py`
-- **Estado actual:** Corregido e integrado en `development`.
+- **Estado actual:** Corregido, integrado en `development` y revalidado por QA.
 - **Evidencia original:** `docs/testing/evidencias/logs/router_registro.log`
 - **Evidencia de corrección:** `tests/test_hu11_registro_vehiculos.py::test_main_registra_routers_hu06_y_hu11_en_openapi`
+- **Evidencia de reverificación:** `docs/testing/evidencias/logs/reverificacion_defectos_HU-06_HU-11.log`, `router_registro_verificacion.log`
 
 **Descripción original:** la aplicación no registraba los routers de tarifario ni de vehículos. Los tests iniciales podían pasar porque incluían los routers manualmente.
 
@@ -84,7 +85,9 @@
 4. Se eliminó la inclusión manual del router HU-11 en su prueba para verificar la integración real.
 5. Se agregó una prueba que comprueba la presencia de las rutas de HU-06 y HU-11 en OpenAPI.
 
-**Validación actual:** HU-06 **11/11 PASSED** y HU-11 **15/15 PASSED**; las rutas están expuestas en la aplicación principal.
+**Validación (2026-12-02):** HU-06 **11/11 PASSED**, HU-11 **15/15 PASSED** y ejecución conjunta **26/26 PASSED**. La prueba de OpenAPI confirma `/api/v1/parametros/tarifario`, `/api/v1/vehiculos` y `/api/v1/vehiculos/{vehiculoId}`.
+
+**Resultado:** los endpoints están registrados y expuestos en la aplicación principal integrada en `development`. DEF-03 cerrado.
 
 ---
 
@@ -93,8 +96,9 @@
 - **Severidad original:** Media
 - **HU:** HU-11
 - **Componente:** `app/api/schemas/vehiculo.py`, `app/services/vehiculo_service.py`, `app/repositories/vehiculo_repository.py`
-- **Estado actual:** Corregido e integrado en `development`.
+- **Estado actual:** Corregido, integrado en `development` y revalidado por QA.
 - **Evidencia:** `tests/test_hu11_registro_vehiculos.py::test_actualizar_vehiculo_sin_kilometraje_conserva_valor`
+- **Evidencia de reverificación:** `docs/testing/evidencias/logs/reverificacion_defectos_HU-06_HU-11.log`
 
 **Descripción original:** el esquema de entrada utilizaba `default=0` para el kilometraje. Al actualizar un vehículo sin enviar ese campo, se podía sobrescribir el valor anterior.
 
@@ -104,7 +108,9 @@
 3. El servicio y el repositorio conservan el valor anterior cuando no se envía el campo.
 4. Se agregó una prueba de regresión que verifica que un kilometraje de 45000 permanece sin cambios.
 
-**Validación actual:** la prueba de regresión pasa y HU-11 finaliza con **15/15 PASSED**.
+**Validación (2026-12-02):** la prueba de regresión pasa; un vehículo con kilometraje 45000 conserva ese valor tras un `PUT` sin el campo. HU-11 finaliza con **15/15 PASSED**.
+
+**Resultado:** el valor existente se conserva cuando el cliente omite `kilometraje` en la implementación integrada en `development`. DEF-04 cerrado.
 
 ---
 
@@ -113,8 +119,9 @@
 - **Severidad original:** Media
 - **HU:** HU-11
 - **Componente:** `app/domain/vehiculo.py`, `app/repositories/vehiculo_repository.py`
-- **Estado:** Validado e integrado en `development`.
+- **Estado:** Validado, integrado en `development` y revalidado por QA.
 - **Evidencia:** `tests/test_hu11_registro_vehiculos.py::test_indice_placa_activa_sqlite_permite_reutilizar_placa_inactiva`
+- **Evidencia de reverificación:** `docs/testing/evidencias/logs/reverificacion_defectos_HU-06_HU-11.log`
 
 **Descripción:** la unicidad de placa para vehículos activos se implementa mediante un índice único parcial con `sqlite_where`. El repositorio traduce la violación de unicidad de SQLite a una respuesta HTTP 409.
 
@@ -125,7 +132,25 @@
 2. Se rechaza registrar la misma placa cuando ya existe otro vehículo activo.
 3. Se conserva la respuesta HTTP 409 ante el intento de registrar una placa activa duplicada.
 
-**Resultado:** comportamiento validado mediante pruebas automatizadas sobre SQLite. No se requiere modificar el índice ni el repositorio.
+**Resultado:** comportamiento validado mediante pruebas automatizadas sobre SQLite en la implementación integrada en `development`. No se requiere modificar el índice ni el repositorio. DEF-05 cerrado.
+
+---
+
+## Reverificación de correcciones HU-06/HU-11 — 2026-12-02
+
+- **Base original de la reverificación:** `origin/development` en `ceb3256`, que incluye el squash `#71` con las correcciones de HU-06/HU-11.
+- **Base final:** `origin/development` en `a5cb099`, que incluye el PR `#77` de HU-22.
+- **Rama de QA:** `qa/HU-06-HU-11`.
+- **Resultado HU-06:** **11/11 PASSED**.
+- **Resultado HU-11:** **15/15 PASSED**.
+- **Ejecución conjunta:** **26/26 PASSED**.
+- **Suite completa original:** **264 casos → 263 PASSED, 1 FAILED**; el único fallo fue DEF-02 (HU-01).
+- **Suite completa final sobre la rama actualizada:** **285 casos → 282 PASSED, 3 FAILED** (DEF-02, DEF-06 y DEF-08).
+- **DEF-03:** rutas de tarifario y vehículos presentes en OpenAPI.
+- **DEF-04:** kilometraje 45000 conservado al omitir el campo en el `PUT`.
+- **DEF-05:** placa inactiva reutilizable y placa activa duplicada rechazada con 409.
+
+**Evidencias:** `reverificacion_HU-06_HU-11.log`, `reverificacion_defectos_HU-06_HU-11.log`, `router_registro_verificacion.log`, `HU-06.log`, `HU-11.log`, `reverificacion_full_HU-06_HU-11.log` y `pytest_full.log`.
 
 ---
 
@@ -228,6 +253,9 @@ venv\Scripts\python.exe -m pytest tests -q --junitxml=docs\testing\evidencias\lo
 
 # Evidencia DEF-01 (falla con el .venv original)
 .venv\Scripts\python.exe -m pytest tests -q
+
+# Reverificación de correcciones HU-06/HU-11
+venv\Scripts\python.exe -m pytest tests\test_hu06_tarifario_metodos_pago.py tests\test_hu11_registro_vehiculos.py -v
 
 # Evidencias HU-22
 venv\Scripts\python.exe -m pytest tests\test_hu22_cierre_auxilio.py -v

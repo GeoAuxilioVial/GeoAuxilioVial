@@ -135,7 +135,7 @@ Después de la ejecución inicial documentada en este PR, se creó la rama `fix/
 
 - **Rama de trabajo:** `qa/HU-22` (creada desde `development`).
 - **Alcance acumulado:** 15 HU.
-- **Suite completa:** **285 casos → 282 PASSED, 3 FAILED** (~27 s).
+- **Suite completa:** **285 casos → 282 PASSED, 3 FAILED** (~25 s).
 - **HU-22:** **21 casos → 19 PASSED, 2 FAILED**.
 
 ### Brechas y defectos de HU-22
@@ -148,9 +148,10 @@ Después de la ejecución inicial documentada en este PR, se creó la rama `fix/
 
 ### Estado de los defectos anteriores
 
-- DEF-03, DEF-04 y DEF-05: corregidos e integrados en `development`; HU-06 11/11 y HU-11 15/15.
+- DEF-03, DEF-04 y DEF-05: corregidos, integrados en `development` y revalidados por QA; HU-06 11/11 y HU-11 15/15.
 - DEF-01 y DEF-02: continúan pendientes.
 - HU-09 amplió su cobertura a **30/30** (22 en `test_perfil.py` + 8 de contrato).
+- El PR `#77` (HU-22) fue integrado; la rama `qa/HU-06-HU-11` se actualizó con `development` y el PR `#78` contiene la reverificación final.
 
 ### Evidencias
 

@@ -36,6 +36,6 @@
 ## Observaciones
 
 - 15/15 casos PASSED.
-- El router `vehiculos.router` está registrado en `main.py` y su exposición se valida en OpenAPI (DEF-03 corregido e integrado en `development`).
-- `PUT` sin `kilometraje` conserva el valor anterior (DEF-04 corregido e integrado); hay prueba de regresión.
+- El router `vehiculos.router` está registrado en `main.py` y su exposición se valida en OpenAPI (DEF-03 corregido, integrado y revalidado).
+- `PUT` sin `kilometraje` conserva el valor anterior (DEF-04 corregido, integrado y revalidado); hay prueba de regresión.
 - La unicidad de placa activa usa un índice parcial SQLite (`sqlite_where`) y fue validada para el motor del proyecto (DEF-05).

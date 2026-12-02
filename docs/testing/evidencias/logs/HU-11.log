@@ -32,4 +32,4 @@ venv\Lib\site-packages\starlette\testclient.py:41
     [], typing.ContextManager[anyio.abc.BlockingPortal]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 15 passed, 2 warnings in 3.75s ========================
+======================= 15 passed, 2 warnings in 2.51s ========================
