@@ -1,6 +1,6 @@
 # Reporte de ejecución HU-15 — Disponibilidad del proveedor
 
-- **Fecha:** 2026-12-01
+- **Fecha:** 2026-12-02
 - **Responsable:** Gestión de Integración y Testing
 - **Entorno:** Python 3.12.10 (`venv`), pytest 9.2.0, SQLite (memoria + archivo para smoke)
 - **Objetivo:** Validar el cambio de disponibilidad del proveedor y su efecto en la elegibilidad para asignaciones.

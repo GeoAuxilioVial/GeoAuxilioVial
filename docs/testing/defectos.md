@@ -1,9 +1,9 @@
 # Reporte de defectos — GeoAuxilioVial
 
-- **Fecha:** 2026-12-01
+- **Fecha:** 2026-12-02
 - **Responsable:** Gestión de Integración y Testing
-- **Alcance:** HU-01, HU-02, HU-03, HU-04, HU-06, HU-08, HU-09, HU-11, HU-14, HU-15, HU-16, HU-17, HU-18, HU-20
-- **Nota:** este reporte conserva los hallazgos originales del QA. Posteriormente se realizaron correcciones de integración y regresión en la rama `fix/qa-hu06-hu11`, pendientes de integrar en `development`.
+- **Alcance:** HU-01, HU-02, HU-03, HU-04, HU-06, HU-08, HU-09, HU-11, HU-14, HU-15, HU-16, HU-17, HU-18, HU-20 y HU-22
+- **Nota:** este reporte conserva los hallazgos originales del QA e incorpora el seguimiento posterior. Las correcciones de DEF-03, DEF-04 y DEF-05 ya están integradas en `development`; DEF-01, DEF-02, DEF-06, DEF-07 y DEF-08 siguen pendientes.
 
 ## Resumen
 
@@ -11,9 +11,12 @@
 |----|-----------|------|----|--------|-----------|
 | DEF-01 | Alta | Entorno / CI | Transversal | `.venv` con Python 3.14 no puede colectar la suite | `evidencias/logs/entorno_python314.log` |
 | DEF-02 | Alta | Funcional / Regla de negocio | HU-01 | Se elimina un rol en uso porque `contar_usuarios_activos` retorna 0 (RN-09) | `evidencias/logs/HU-01.log` |
-| DEF-03 | Alta | Integración | HU-06 / HU-11 | Routers no registrados en `main.py` | Corregido en rama de trabajo; pendiente de integración |
-| DEF-04 | Media | Integridad de datos | HU-11 | `PUT` sin `kilometraje` sobrescribía el valor a 0 | Corregido y validado; pendiente de integración |
-| DEF-05 | Media | Persistencia | HU-11 | Unicidad de placa activa mediante índice parcial SQLite | Validado en SQLite; pendiente de integración |
+| DEF-03 | Alta | Integración | HU-06 / HU-11 | Routers no registrados en `main.py` | Corregido e integrado; prueba OpenAPI |
+| DEF-04 | Media | Integridad de datos | HU-11 | `PUT` sin `kilometraje` sobrescribía el valor a 0 | Corregido e integrado; regresión |
+| DEF-05 | Media | Persistencia | HU-11 | Unicidad de placa activa mediante índice parcial SQLite | Validado e integrado |
+| DEF-06 | Alta | Integración / Contrato | HU-22 | El cierre no expone `estadoPago` ni solicita a MOD-07 la liberación/captura | `evidencias/logs/HU-22.log` |
+| DEF-07 | Alta | Funcional / Regla de negocio | HU-22 | No se implementa el cierre automático por vencimiento del plazo | Revisión de código/configuración |
+| DEF-08 | Media | Contrato | HU-22 | Estado no cerrable: la HU espera 422 y la implementación responde 409 | `evidencias/logs/HU-22.log` |
 
 ---
 
@@ -63,58 +66,54 @@
 
 ---
 
-## DEF-03 — HU-06 / HU-11: routers no registrados en `main.py`
+## DEF-03 — HU-06 / HU-11: routers no registrados en `main.py` (corregido e integrado)
 
 - **Severidad original:** Alta
 - **HU:** HU-06 y HU-11
 - **Componente:** `main.py`
-- **Estado actual:** Corregido y validado en `fix/qa-hu06-hu11`; pendiente de integración.
+- **Estado actual:** Corregido e integrado en `development`.
 - **Evidencia original:** `docs/testing/evidencias/logs/router_registro.log`
 - **Evidencia de corrección:** `tests/test_hu11_registro_vehiculos.py::test_main_registra_routers_hu06_y_hu11_en_openapi`
 
 **Descripción original:** la aplicación no registraba los routers de tarifario ni de vehículos. Los tests iniciales podían pasar porque incluían los routers manualmente.
 
-**Corrección realizada:**
+**Corrección realizada e integrada:**
 1. Se registró `tarifario_router.router` en `main.py`.
 2. Se registró `vehiculos.router` en `main.py`.
 3. Se agregó la inicialización de HU-06 mediante `inicializar_hu06()`.
 4. Se eliminó la inclusión manual del router HU-11 en su prueba para verificar la integración real.
 5. Se agregó una prueba que comprueba la presencia de las rutas de HU-06 y HU-11 en OpenAPI.
 
-**Validación:** las pruebas de HU-06 y HU-11 finalizaron con 25/25 PASSED.
-
-**Resultado:** los endpoints quedan registrados en la aplicación principal en la rama de trabajo. Falta integrar los cambios en `development`.
+**Validación actual:** HU-06 **11/11 PASSED** y HU-11 **15/15 PASSED**; las rutas están expuestas en la aplicación principal.
 
 ---
 
-## DEF-04 — HU-11: PUT sin `kilometraje` sobrescribía el valor a 0
+## DEF-04 — HU-11: PUT sin `kilometraje` sobrescribía el valor a 0 (corregido e integrado)
 
 - **Severidad original:** Media
 - **HU:** HU-11
 - **Componente:** `app/api/schemas/vehiculo.py`, `app/services/vehiculo_service.py`, `app/repositories/vehiculo_repository.py`
-- **Estado actual:** Corregido y validado en `fix/qa-hu06-hu11`; pendiente de integración.
+- **Estado actual:** Corregido e integrado en `development`.
 - **Evidencia:** `tests/test_hu11_registro_vehiculos.py::test_actualizar_vehiculo_sin_kilometraje_conserva_valor`
 
 **Descripción original:** el esquema de entrada utilizaba `default=0` para el kilometraje. Al actualizar un vehículo sin enviar ese campo, se podía sobrescribir el valor anterior.
 
-**Corrección realizada:**
+**Corrección realizada e integrada:**
 1. Se separó el esquema de actualización del esquema de creación.
 2. El kilometraje es opcional en la actualización.
 3. El servicio y el repositorio conservan el valor anterior cuando no se envía el campo.
 4. Se agregó una prueba de regresión que verifica que un kilometraje de 45000 permanece sin cambios.
 
-**Validación:** la prueba de regresión fue ejecutada satisfactoriamente.
-
-**Resultado:** el valor existente se conserva cuando el cliente omite `kilometraje`. Falta integrar los cambios en `development`.
+**Validación actual:** la prueba de regresión pasa y HU-11 finaliza con **15/15 PASSED**.
 
 ---
 
-### DEF-05 — Unicidad de placa activa validada en SQLite
+## DEF-05 — Unicidad de placa activa validada en SQLite (integrada)
 
-- **Severidad:** Media
+- **Severidad original:** Media
 - **HU:** HU-11
 - **Componente:** `app/domain/vehiculo.py`, `app/repositories/vehiculo_repository.py`
-- **Estado:** Validado en SQLite; pendiente de integración en `development`.
+- **Estado:** Validado e integrado en `development`.
 - **Evidencia:** `tests/test_hu11_registro_vehiculos.py::test_indice_placa_activa_sqlite_permite_reutilizar_placa_inactiva`
 
 **Descripción:** la unicidad de placa para vehículos activos se implementa mediante un índice único parcial con `sqlite_where`. El repositorio traduce la violación de unicidad de SQLite a una respuesta HTTP 409.
@@ -127,6 +126,71 @@
 3. Se conserva la respuesta HTTP 409 ante el intento de registrar una placa activa duplicada.
 
 **Resultado:** comportamiento validado mediante pruebas automatizadas sobre SQLite. No se requiere modificar el índice ni el repositorio.
+
+---
+
+## DEF-06 — HU-22: el cierre no expone `estadoPago` ni integra MOD-07
+
+- **Severidad:** Alta (el flujo financiero es el objetivo central de la HU)
+- **HU:** HU-22
+- **Componente:** `app/services/cierre_auxilio_service.py`, `app/api/schemas/cierre_auxilio_schemas.py`, integración MOD-07
+- **Evidencia:** `docs/testing/evidencias/logs/HU-22.log` → `test_cierre_confirmado_incluye_estado_pago_pendiente_de_liberacion` FAILED (`KeyError: 'estadoPago'`)
+
+**Descripción:** la respuesta de cierre devuelve `solicitudId`, `estadoServicio=COMPLETADO` y `clienteConfirmoEn`, pero no incluye `estadoPago`. Tampoco se observa un evento/outbox que solicite a MOD-07 la liberación o captura del pago. El mensaje actual es `Cierre del servicio confirmado`; la HU propone `Cierre registrado; pago en proceso`.
+
+**Esperado (HU-22):**
+- `datos.estadoServicio = COMPLETADO` y `datos.estadoPago = PENDIENTE_LIBERACION`.
+- El cierre operativo y el estado financiero son estados separados.
+- No se informa pago exitoso sin confirmación de MOD-07.
+- Si la integración de pagos falla, el cierre queda registrado y `estadoPago` refleja error/pendiente, nunca `CONFIRMADO`.
+
+**Obtenido:** no existe el campo `estadoPago` ni la integración; el escenario "proveedor de pago falla" no se puede ejecutar ni verificar.
+
+**Recomendación:**
+1. Agregar `estadoPago` a la respuesta, con valor inicial `PENDIENTE_LIBERACION`.
+2. Publicar un evento/outbox hacia MOD-07 y persistir el estado financiero por separado del operativo.
+3. Implementar el manejo de fallo/reintento sin marcar `CONFIRMADO` sin confirmación externa.
+4. Ajustar el mensaje al contrato aprobado.
+
+---
+
+## DEF-07 — HU-22: no se implementa el cierre automático por vencimiento del plazo
+
+- **Severidad:** Alta (criterio de aceptación explícito)
+- **HU:** HU-22
+- **Componente:** configuración de plazo / tarea de expiración / servicio de cierre
+- **Evidencia:** revisión de código y configuración; no existe parámetro de plazo ni tarea programada de cierre.
+
+**Descripción:** la HU exige que el cliente confirme la finalización **o se cumpla el plazo de confirmación configurado**. La implementación solo permite el cierre por confirmación explícita del cliente; el programador reconoce que el cierre automático está pendiente.
+
+**Esperado:** al vencer el plazo configurado, el sistema cierra la solicitud conforme a la regla y registra la auditoría correspondiente.
+
+**Obtenido:** no hay configuración de plazo ni proceso de expiración/cierre automático; el escenario no se puede probar.
+
+**Recomendación:**
+1. Definir el parámetro de plazo (HU-04 o configuración específica).
+2. Implementar la tarea de expiración y la transición de cierre automático.
+3. Agregar pruebas con reloj controlado (antes/después del plazo).
+
+---
+
+## DEF-08 — HU-22: estado no cerrable devuelve 409 en lugar de 422
+
+- **Severidad:** Media (diferencia de contrato; el estado no cambia)
+- **HU:** HU-22
+- **Componente:** `app/services/cierre_auxilio_service.py`
+- **Evidencia:** `docs/testing/evidencias/logs/HU-22.log` → `test_cierre_con_estado_no_cerrable_devuelve_422_segun_hu` FAILED (obtenido 409)
+
+**Descripción:** el requisito de pruebas de HU-22 define que una solicitud aún no aceptada, al invocar el cierre, debe responder **422 Unprocessable Entity** sin cambiar el estado. La implementación responde **409 Conflict** con código `TRANSICION_INVALIDA`.
+
+**Esperado (HU-22):** `422` y sin cambios.
+
+**Obtenido:** `409` y sin cambios (el estado y la auditoría se conservan; el fallo es solo de contrato).
+
+**Recomendación:**
+1. Confirmar con el equipo si el contrato se actualiza a 409 o si el servicio debe mapear este caso a 422.
+2. Si se mantiene 422, ajustar el mapeo y mantener la prueba de regresión.
+
 ---
 
 ## Observaciones no bloqueantes — HU-08 (no son defectos)
@@ -141,13 +205,20 @@
 - **O-05:** con `APP_DEBUG=true` (valor actual) Starlette devuelve la traza en errores `500` en lugar del sobre controlado; confirmar `debug=false` en despliegue.
 - **O-06:** un token firmado con `sub` de usuario inexistente devuelve `404` controlado (sin datos); la historia no exige un código específico para ese caso.
 
+## Observaciones no bloqueantes — HU-22 (no son defectos)
+
+- **O-07:** el cierre duplicado responde `409 TRANSICION_INVALIDA`; la HU no define un código específico para el duplicado.
+- **O-08:** las respuestas `409` incluyen `datos.codigo`; el ejemplo común de error mostraba `datos: null` (diferencia menor).
+- **O-09:** no existían pruebas de HU-22 en ninguna rama/ref, pese a la afirmación del programador de 14 pruebas aprobadas. Las pruebas fueron creadas por QA.
+
 ## Riesgos y limitaciones (no defectos)
 
 - **R-01:** el entorno solo dispone de SQLite; no se validó PostgreSQL ni concurrencia real.
-- **R-02:** HU-06 conserva pruebas aisladas que incluyen su router directamente; sin embargo, la integración con `main.py` se verifica mediante una prueba de OpenAPI. HU-11 ya no registra manualmente su router en las pruebas.
+- **R-02:** HU-06 y HU-11 ya no incluyen sus routers manualmente; la integración con `main.py` se verifica mediante una prueba de OpenAPI.
 - **R-03:** el smoke de integración cubre únicamente el camino feliz de roles sobre SQLite en archivo.
 - **R-04:** no se probaron carga, concurrencia, expiración de tokens ni cambio de zona horaria del servidor.
 - **R-05:** la verificación de `fechaHora` con zona `America/Bogota` se hizo en el contrato de respuesta, no con el reloj del servidor en otra zona.
+- **R-06:** HU-22 no se pudo probar contra MOD-07 ni contra el cierre por plazo porque esas piezas no existen en la implementación.
 
 ## Cómo reproducir
 
@@ -157,6 +228,9 @@ venv\Scripts\python.exe -m pytest tests -q --junitxml=docs\testing\evidencias\lo
 
 # Evidencia DEF-01 (falla con el .venv original)
 .venv\Scripts\python.exe -m pytest tests -q
+
+# Evidencias HU-22
+venv\Scripts\python.exe -m pytest tests\test_hu22_cierre_auxilio.py -v
 
 # Evidencia DEF-03 (rutas expuestas)
 venv\Scripts\python.exe -c "from main import app; r=[x.path for x in app.routes]; print('tarifario', [p for p in r if 'tarifario' in p]); print('vehiculos', [p for p in r if 'vehiculos' in p])"

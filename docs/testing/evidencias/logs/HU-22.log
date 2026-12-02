@@ -1,0 +1,84 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 21 items
+
+tests/test_hu22_cierre_auxilio.py::test_finalizacion_valida_registra_evento_sin_completar_solicitud PASSED [  4%]
+tests/test_hu22_cierre_auxilio.py::test_finalizacion_duplicada_devuelve_409_sin_duplicar_auditoria PASSED [  9%]
+tests/test_hu22_cierre_auxilio.py::test_finalizacion_requiere_rol_proveedor PASSED [ 14%]
+tests/test_hu22_cierre_auxilio.py::test_finalizacion_de_proveedor_ajeno_devuelve_404 PASSED [ 19%]
+tests/test_hu22_cierre_auxilio.py::test_finalizacion_con_estado_no_aceptado_devuelve_409 PASSED [ 23%]
+tests/test_hu22_cierre_auxilio.py::test_finalizacion_de_solicitud_inexistente_devuelve_404 PASSED [ 28%]
+tests/test_hu22_cierre_auxilio.py::test_finalizacion_sin_token_devuelve_401 PASSED [ 33%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_confirmado_actualiza_estado_y_auditoria PASSED [ 38%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_confirmado_incluye_estado_pago_pendiente_de_liberacion FAILED [ 42%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_duplicado_devuelve_409_sin_segunda_auditoria PASSED [ 47%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_antes_de_finalizacion_devuelve_409 PASSED [ 52%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_con_estado_no_cerrable_devuelve_422_segun_hu FAILED [ 57%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_de_usuario_ajeno_devuelve_404 PASSED [ 61%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_requiere_rol_cliente PASSED [ 66%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_con_body_invalido_devuelve_422_sin_cambios PASSED [ 71%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_con_confirmacion_falsa_devuelve_422_sin_cambios PASSED [ 76%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_sin_confirmacion_devuelve_422_sin_cambios PASSED [ 80%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_de_solicitud_inexistente_devuelve_404 PASSED [ 85%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_sin_token_devuelve_401 PASSED [ 90%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_con_token_no_valido_devuelve_401[invalido] PASSED [ 95%]
+tests/test_hu22_cierre_auxilio.py::test_cierre_con_token_no_valido_devuelve_401[firma_incorrecta] PASSED [100%]
+
+================================== FAILURES ===================================
+_____ test_cierre_confirmado_incluye_estado_pago_pendiente_de_liberacion ______
+
+cierre_context = {'db': sessionmaker(class_='Session', autocommit=False, bind=Engine(sqlite://), autoflush=False, expire_on_commit=True), 'client': <starlette.testclient.TestClient object at 0x000002359E88A480>}
+
+    def test_cierre_confirmado_incluye_estado_pago_pendiente_de_liberacion(cierre_context):
+    	escenario = _crear_escenario(cierre_context)
+    	assert _finalizar(cierre_context, escenario).status_code == 200
+    
+    	respuesta = _cerrar(cierre_context, escenario)
+    	cuerpo = _sobre(respuesta, 200, True)
+    
+    	assert cuerpo["datos"]["estadoServicio"] == "COMPLETADO"
+>   	assert cuerpo["datos"]["estadoPago"] == "PENDIENTE_LIBERACION"
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    KeyError: 'estadoPago'
+
+tests\test_hu22_cierre_auxilio.py:350: KeyError
+__________ test_cierre_con_estado_no_cerrable_devuelve_422_segun_hu ___________
+
+cierre_context = {'db': sessionmaker(class_='Session', autocommit=False, bind=Engine(sqlite://), autoflush=False, expire_on_commit=True), 'client': <starlette.testclient.TestClient object at 0x000002359E8AA8D0>}
+
+    def test_cierre_con_estado_no_cerrable_devuelve_422_segun_hu(cierre_context):
+    	escenario = _crear_escenario(cierre_context, estado="BUSCANDO_PROVEEDOR")
+    
+    	respuesta = _cerrar(cierre_context, escenario)
+    
+>   	_sobre(respuesta, 422, False)
+
+tests\test_hu22_cierre_auxilio.py:384: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+respuesta = <Response [409 Conflict]>, status = 422, exito = False
+
+    def _sobre(respuesta, status: int, exito: bool):
+>   	assert respuesta.status_code == status
+E    assert 409 == 422
+E     +  where 409 = <Response [409 Conflict]>.status_code
+
+tests\test_hu22_cierre_auxilio.py:162: AssertionError
+============================== warnings summary ===============================
+venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_hu22_cierre_auxilio.py::test_cierre_confirmado_incluye_estado_pago_pendiente_de_liberacion
+FAILED tests/test_hu22_cierre_auxilio.py::test_cierre_con_estado_no_cerrable_devuelve_422_segun_hu
+================== 2 failed, 19 passed, 2 warnings in 4.11s ===================

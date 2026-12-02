@@ -1,6 +1,6 @@
 # Reporte de ejecución HU-17 — Ubicación del proveedor
 
-- **Fecha:** 2026-12-01
+- **Fecha:** 2026-12-02
 - **Responsable:** Gestión de Integración y Testing
 - **Entorno:** Python 3.12.10 (`venv`), pytest 9.2.0, SQLite (memoria + archivo para smoke)
 - **Objetivo:** Validar la actualización de la ubicación geográfica del proveedor y la marca de tiempo/frescura usada por búsquedas cercanas.

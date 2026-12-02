@@ -4,29 +4,37 @@ cachedir: .pytest_cache
 rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
 configfile: pytest.ini
 plugins: anyio-4.16.0
-collecting ... collected 22 items
+collecting ... collected 30 items
 
-tests/test_perfil.py::test_consulta_autorizada_devuelve_solo_perfil_del_token PASSED [  4%]
-tests/test_perfil.py::test_consulta_perfil_no_devuelve_datos_de_otra_identidad PASSED [  9%]
-tests/test_perfil.py::test_actualizacion_valida_persiste_y_devuelve_perfil_completo PASSED [ 13%]
-tests/test_perfil.py::test_token_ausente_no_consulta_perfil PASSED       [ 18%]
-tests/test_perfil.py::test_token_invalido_o_vencido_no_actualiza_perfil[invalido] PASSED [ 22%]
-tests/test_perfil.py::test_token_invalido_o_vencido_no_actualiza_perfil[vencido] PASSED [ 27%]
-tests/test_perfil.py::test_campos_no_editables_se_rechazan_sin_cambios[roles-valor0] PASSED [ 31%]
-tests/test_perfil.py::test_campos_no_editables_se_rechazan_sin_cambios[correo-otro@example.com] PASSED [ 36%]
-tests/test_perfil.py::test_campo_desconocido_se_rechaza_sin_cambios PASSED [ 40%]
-tests/test_perfil.py::test_campo_obligatorio_ausente_se_rechaza_sin_cambios[body0-telefono] PASSED [ 45%]
-tests/test_perfil.py::test_campo_obligatorio_ausente_se_rechaza_sin_cambios[body1-nombre] PASSED [ 50%]
-tests/test_perfil.py::test_telefono_con_formato_invalido_se_rechaza_sin_cambios PASSED [ 54%]
-tests/test_perfil.py::test_body_con_campo_no_permitido_no_aplica_cambios_parciales PASSED [ 59%]
-tests/test_perfil.py::test_json_mal_formado_no_modifica_perfil PASSED    [ 63%]
-tests/test_hu09_perfil_contract.py::test_get_perfil_cumple_sobre_y_campos_permitidos PASSED [ 68%]
-tests/test_hu09_perfil_contract.py::test_put_perfil_cumple_sobre_y_persiste_solo_campos_editables PASSED [ 72%]
-tests/test_hu09_perfil_contract.py::test_put_con_token_de_otra_identidad_no_modifica_perfil_ajeno PASSED [ 77%]
-tests/test_hu09_perfil_contract.py::test_get_perfil_sin_identidad_valida_devuelve_401_sin_datos[ausente] PASSED [ 81%]
-tests/test_hu09_perfil_contract.py::test_get_perfil_sin_identidad_valida_devuelve_401_sin_datos[invalido] PASSED [ 86%]
-tests/test_hu09_perfil_contract.py::test_get_perfil_sin_identidad_valida_devuelve_401_sin_datos[vencido] PASSED [ 90%]
-tests/test_hu09_perfil_contract.py::test_put_perfil_con_campos_no_editables_cumple_sobre_422_sin_cambios PASSED [ 95%]
+tests/test_perfil.py::test_consulta_autorizada_devuelve_solo_perfil_del_token PASSED [  3%]
+tests/test_perfil.py::test_consulta_perfil_no_devuelve_datos_de_otra_identidad PASSED [  6%]
+tests/test_perfil.py::test_get_perfil_disponible_para_cada_rol[CLIENTE] PASSED [ 10%]
+tests/test_perfil.py::test_get_perfil_disponible_para_cada_rol[PROVEEDOR] PASSED [ 13%]
+tests/test_perfil.py::test_get_perfil_disponible_para_cada_rol[ADMINISTRADOR] PASSED [ 16%]
+tests/test_perfil.py::test_get_perfil_disponible_para_cada_rol[REVISOR] PASSED [ 20%]
+tests/test_perfil.py::test_get_perfil_no_expone_identidad_ni_campos_de_terceros PASSED [ 23%]
+tests/test_perfil.py::test_solicitud_perfil_rechazada_no_modifica_base_de_datos PASSED [ 26%]
+tests/test_perfil.py::test_respuestas_perfil_usan_sobre_json_estandar[get-None-200-True] PASSED [ 30%]
+tests/test_perfil.py::test_respuestas_perfil_usan_sobre_json_estandar[put-cuerpo1-422-False] PASSED [ 33%]
+tests/test_perfil.py::test_actualizacion_valida_persiste_y_devuelve_perfil_completo PASSED [ 36%]
+tests/test_perfil.py::test_token_ausente_no_consulta_perfil PASSED       [ 40%]
+tests/test_perfil.py::test_token_invalido_o_vencido_no_actualiza_perfil[invalido] PASSED [ 43%]
+tests/test_perfil.py::test_token_invalido_o_vencido_no_actualiza_perfil[vencido] PASSED [ 46%]
+tests/test_perfil.py::test_campos_no_editables_se_rechazan_sin_cambios[roles-valor0] PASSED [ 50%]
+tests/test_perfil.py::test_campos_no_editables_se_rechazan_sin_cambios[correo-otro@example.com] PASSED [ 53%]
+tests/test_perfil.py::test_campo_desconocido_se_rechaza_sin_cambios PASSED [ 56%]
+tests/test_perfil.py::test_campo_obligatorio_ausente_se_rechaza_sin_cambios[body0-telefono] PASSED [ 60%]
+tests/test_perfil.py::test_campo_obligatorio_ausente_se_rechaza_sin_cambios[body1-nombre] PASSED [ 63%]
+tests/test_perfil.py::test_telefono_con_formato_invalido_se_rechaza_sin_cambios PASSED [ 66%]
+tests/test_perfil.py::test_body_con_campo_no_permitido_no_aplica_cambios_parciales PASSED [ 70%]
+tests/test_perfil.py::test_json_mal_formado_no_modifica_perfil PASSED    [ 73%]
+tests/test_hu09_perfil_contract.py::test_get_perfil_cumple_sobre_y_campos_permitidos PASSED [ 76%]
+tests/test_hu09_perfil_contract.py::test_put_perfil_cumple_sobre_y_persiste_solo_campos_editables PASSED [ 80%]
+tests/test_hu09_perfil_contract.py::test_put_con_token_de_otra_identidad_no_modifica_perfil_ajeno PASSED [ 83%]
+tests/test_hu09_perfil_contract.py::test_get_perfil_sin_identidad_valida_devuelve_401_sin_datos[ausente] PASSED [ 86%]
+tests/test_hu09_perfil_contract.py::test_get_perfil_sin_identidad_valida_devuelve_401_sin_datos[invalido] PASSED [ 90%]
+tests/test_hu09_perfil_contract.py::test_get_perfil_sin_identidad_valida_devuelve_401_sin_datos[vencido] PASSED [ 93%]
+tests/test_hu09_perfil_contract.py::test_put_perfil_con_campos_no_editables_cumple_sobre_422_sin_cambios PASSED [ 96%]
 tests/test_hu09_perfil_contract.py::test_put_perfil_con_json_mal_formado_cumple_sobre_400_sin_cambios PASSED [100%]
 
 ============================== warnings summary ===============================
@@ -39,4 +47,4 @@ venv\Lib\site-packages\starlette\testclient.py:41
     [], typing.ContextManager[anyio.abc.BlockingPortal]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 22 passed, 2 warnings in 2.99s ========================
+======================= 30 passed, 2 warnings in 4.10s ========================

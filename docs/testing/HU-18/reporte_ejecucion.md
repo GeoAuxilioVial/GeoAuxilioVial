@@ -1,6 +1,6 @@
 # Reporte de ejecución HU-18 — Proveedores cercanos
 
-- **Fecha:** 2026-12-01
+- **Fecha:** 2026-12-02
 - **Responsable:** Gestión de Integración y Testing
 - **Entorno:** Python 3.12.10 (`venv`), pytest 9.2.0, SQLite (memoria + archivo para smoke)
 - **Objetivo:** Validar la búsqueda de proveedores candidatos por ubicación, radio, tipo de servicio, cobertura, disponibilidad y vigencia documental.

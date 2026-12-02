@@ -1,6 +1,6 @@
 # Reporte de ejecución HU-04 — Parámetros de auxilio
 
-- **Fecha:** 2026-12-01
+- **Fecha:** 2026-12-02
 - **Responsable:** Gestión de Integración y Testing
 - **Entorno:** Python 3.12.10 (`venv`), pytest 9.2.0, SQLite (memoria + archivo para smoke)
 - **Objetivo:** Validar la consulta y actualización de parámetros configurables del servicio de auxilio, incluyendo validaciones de rango y contrato de respuesta.
