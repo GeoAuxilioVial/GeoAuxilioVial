@@ -50,6 +50,19 @@ INFO: dict[str, dict] = {
             "La implementación no expone eliminación de tarifario ni de métodos de pago; la regla de no-eliminación en uso no aplica al contrato actual.",
         ],
     },
+    "HU-08": {
+        "titulo": "Registro e inicio de sesión con JWT",
+        "objetivo": "Validar registro e inicio de sesión: validaciones, unicidad normalizada de correo, rol CLIENTE por defecto, hash adaptativo, emisión y firma de JWT con expiración, contrato JSON y errores 400/401/409/422/429 con límite de intentos.",
+        "archivos": ["tests/test_usuario.py", "tests/test_hu08_auth_contract.py"],
+        "comando": r"venv\Scripts\python.exe -m pytest tests\test_usuario.py tests\test_hu08_auth_contract.py -v",
+        "observaciones": [
+            "25/25 casos PASSED (18 existentes en `test_usuario.py` + 7 de contrato en `test_hu08_auth_contract.py`).",
+            "El bloqueo por intentos fallidos se activa en el 5.º intento (`MAX_INTENTOS_FALLIDOS=5`); confirmar si la política espera 429 en el 6.º (posible off-by-one, no bloqueante).",
+            "Las respuestas 409 y 429 incluyen `datos.codigo` (`CORREO_DUPLICADO` / `LIMITE_INTENTOS_EXCEDIDO`); el ejemplo de referencia mostraba `datos: null`. Diferencia menor, no bloqueante.",
+            "No se incluye el encabezado `Retry-After` en 429 (recomendado, no obligatorio en la HU).",
+            "El límite de intentos es en memoria por proceso; no persiste entre reinicios ni se comparte entre instancias.",
+        ],
+    },
     "HU-11": {
         "titulo": "Registro de vehículos",
         "objetivo": "Validar el registro, consulta y actualización de vehículos (placa, tipo, propietario), unicidad de placa activa y validaciones de datos.",
@@ -157,7 +170,9 @@ def escribir_reporte(hu: str, info: dict, casos: list[tuple[str, str]]) -> None:
     lineas += ["", "## Observaciones", ""]
     lineas += [f"- {observacion}" for observacion in info["observaciones"]]
     lineas.append("")
-    (BASE / hu / "reporte_ejecucion.md").write_text("\n".join(lineas), encoding="utf-8")
+    destino = BASE / hu
+    destino.mkdir(parents=True, exist_ok=True)
+    (destino / "reporte_ejecucion.md").write_text("\n".join(lineas), encoding="utf-8")
 
 
 def main() -> None:

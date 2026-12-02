@@ -11,6 +11,7 @@
 | HU-02, HU-03, HU-04, HU-14, HU-15, HU-16, HU-17, HU-18, HU-20 | **Done** | Suite completa en verde |
 | HU-01 | **To-Do** | Falla RN-09 (DEF-02) |
 | HU-06 | **To-Do** | DEF-03: router no registrado en `main.py` |
+| HU-08 | **Done** | 25/25 PASSED; solo observaciones no bloqueantes |
 | HU-11 | **To-Do** | DEF-03 + DEF-04 + DEF-05 |
 | Entorno / CI (si existe) | **To-Do** | DEF-01: `.venv` Python 3.14 no colecta la suite |
 
@@ -63,6 +64,19 @@ Hallazgo: el router `tarifario_router` NO está registrado en `main.py`; el test
 
 Evidencia: `docs/testing/HU-06/reporte_ejecucion.md`, `docs/testing/evidencias/logs/HU-06.log` y `router_registro.log`.
 Acción: registrar el router en `main.py` y quitar la inclusión manual del test. La tarjeta vuelve a To-Do.
+```
+
+## HU-08 — Registro e inicio de sesión con JWT
+
+```markdown
+Resultado QA: 25/25 PASSED (18 casos existentes en `test_usuario.py` + 7 de contrato en `test_hu08_auth_contract.py`).
+
+Cubre: registro/login válidos, 401 con mensaje idéntico para cuenta inexistente y credenciales incorrectas, 422 (correo inválido, campos obligatorios, `roles` no editable), 400 JSON mal formado, 409 por correo duplicado normalizado, 429 por límite de intentos, sobre JSON, `fechaHora` con zona -05:00, rol CLIENTE por defecto, hash bcrypt y JWT firmado con expiración configurada.
+
+Observaciones no bloqueantes: el bloqueo por intentos se activa en el 5.º intento (confirmar política), 429 sin `Retry-After` y el límite es en memoria por proceso.
+
+Evidencia: `docs/testing/HU-08/reporte_ejecucion.md` y `docs/testing/evidencias/logs/HU-08.log`.
+Sin defectos bloqueantes. Pasa a Done.
 ```
 
 ## HU-11 — Registro de vehículos

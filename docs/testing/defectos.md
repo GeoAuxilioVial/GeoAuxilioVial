@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-01
 - **Responsable:** Gestión de Integración y Testing
-- **Alcance:** HU-01, HU-02, HU-03, HU-04, HU-06, HU-11, HU-14, HU-15, HU-16, HU-17, HU-18, HU-20
+- **Alcance:** HU-01, HU-02, HU-03, HU-04, HU-06, HU-08, HU-11, HU-14, HU-15, HU-16, HU-17, HU-18, HU-20
 - **Nota:** conforme a lo acordado, los defectos se documentan y reportan a los programadores; **no se modificó código de producción**.
 
 ## Resumen
@@ -124,6 +124,13 @@
 3. Ejecutar la prueba de concurrencia/duplicado sobre el motor real antes de producción.
 
 ---
+
+## Observaciones no bloqueantes — HU-08 (no son defectos)
+
+- **O-01:** el bloqueo por intentos fallidos se activa en el 5.º intento (`MAX_INTENTOS_FALLIDOS=5`); confirmar si la política espera `429` en el 6.º (posible off-by-one).
+- **O-02:** la respuesta `429` no incluye el encabezado `Retry-After`; se recomienda para clientes.
+- **O-03:** las respuestas `409` y `429` incluyen `datos.codigo`; el ejemplo de referencia mostraba `datos: null` (diferencia menor).
+- **O-04:** el límite de intentos es en memoria por proceso; no persiste entre reinicios ni se comparte entre instancias.
 
 ## Riesgos y limitaciones (no defectos)
 

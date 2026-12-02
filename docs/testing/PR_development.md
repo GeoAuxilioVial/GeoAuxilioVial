@@ -9,7 +9,7 @@
 ## Título
 
 ```
-QA: pruebas de integración de 12 HU y reporte de defectos
+QA: pruebas de integración de 13 HU y reporte de defectos
 ```
 
 ## Cuerpo
@@ -17,17 +17,18 @@ QA: pruebas de integración de 12 HU y reporte de defectos
 ```markdown
 ## Resumen
 
-Ejecución del plan de pruebas de integración para las HU-01, 02, 03, 04, 06, 11, 14, 15, 16, 17, 18 y 20, con documentación de resultados, evidencias y defectos detectados.
+Ejecución del plan de pruebas de integración para las HU-01, 02, 03, 04, 06, 08, 11, 14, 15, 16, 17, 18 y 20, con documentación de resultados, evidencias y defectos detectados.
 
-- Suite completa: **238 casos → 237 PASSED, 1 FAILED** (~20 s).
-- Alcance de las 12 HU: **206 casos → 205 PASSED, 1 FAILED**.
+- Suite completa: **245 casos → 244 PASSED, 1 FAILED** (~21 s).
+- Alcance de las 13 HU: **231 casos → 230 PASSED, 1 FAILED**.
 - El único fallo es intencional y evidencia el defecto **DEF-02** (RN-09 en HU-01).
 
 ## Incluye
 
 - Pruebas nuevas de HU-01 (`tests/test_hu01_roles.py`): CRUD de roles, permisos de administrador, validaciones, contrato JSON y caso RN-09.
+- Pruebas de HU-08 (`tests/test_usuario.py` + `tests/test_hu08_auth_contract.py`): registro/login, JWT, contrato JSON, validaciones y límite de intentos.
 - Smoke de integración sobre SQLite en archivo (`tests/test_smoke_sqlite_archivo.py`).
-- Documentación en `docs/testing/`: resumen general, reporte de defectos, matriz de trazabilidad (206 filas), reportes por HU y logs de evidencia.
+- Documentación en `docs/testing/`: resumen general, reporte de defectos, matriz de trazabilidad (231 filas), reportes por HU y logs de evidencia.
 - Script `docs/testing/generar_reportes.py` para regenerar reportes y matriz desde los logs.
 
 ## Resultados por HU
@@ -39,6 +40,7 @@ Ejecución del plan de pruebas de integración para las HU-01, 02, 03, 04, 06, 1
 | HU-03 | 29 | 29 | 0 | OK |
 | HU-04 | 15 | 15 | 0 | OK |
 | HU-06 | 11 | 11 | 0 | No expuesto (DEF-03) |
+| HU-08 | 25 | 25 | 0 | OK con observaciones no bloqueantes |
 | HU-11 | 12 | 12 | 0 | No expuesto (DEF-03) + DEF-04/05 |
 | HU-14 | 28 | 28 | 0 | OK |
 | HU-15 | 12 | 12 | 0 | OK |
@@ -60,6 +62,11 @@ Ejecución del plan de pruebas de integración para las HU-01, 02, 03, 04, 06, 1
 
 Detalle, evidencia y recomendaciones: `docs/testing/defectos.md`.
 
+## Observaciones HU-08 (no bloqueantes)
+
+- El límite de intentos es en memoria por proceso, sin encabezado `Retry-After`; el bloqueo se activa en el 5.º intento (confirmar la política esperada).
+- Las respuestas 409 y 429 incluyen `datos.codigo`; el ejemplo de referencia mostraba `datos: null` (diferencia menor).
+
 ## Nota sobre el fallo intencional
 
 `tests/test_hu01_roles.py::test_no_elimina_rol_en_uso_por_usuario_activo_rn09` falla porque el endpoint responde `200` en lugar de `409` (DEF-02). Es evidencia del defecto; debe pasar cuando se implemente `contar_usuarios_activos`. No hay workflows de CI en el repositorio, por lo que no bloquea checks automáticos.
@@ -79,6 +86,7 @@ venv\Scripts\python.exe -m pytest tests -q --junitxml=docs\testing\evidencias\lo
 - [x] Pruebas ejecutadas y evidencias adjuntas
 - [x] Matriz de trazabilidad generada
 - [x] Defectos documentados con severidad y recomendación
+- [x] HU-08 cubierta con 25 casos (sin defectos bloqueantes)
 - [ ] Revisar los 5 defectos con el equipo de desarrollo
 - [ ] Confirmar base del PR (`development` vs `staging`)
 - [ ] Decidir si DEF-04 y DEF-05 se cubren con tests de regresión (snippets en `docs/testing/tests_regresion_def04_def05.md`)
