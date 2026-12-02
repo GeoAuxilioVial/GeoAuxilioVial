@@ -1,6 +1,6 @@
 # Reporte de ejecución HU-14 — Gestión de proveedores
 
-- **Fecha:** 2026-12-01
+- **Fecha:** 2026-12-02
 - **Responsable:** Gestión de Integración y Testing
 - **Entorno:** Python 3.12.10 (`venv`), pytest 9.2.0, SQLite (memoria + archivo para smoke)
 - **Objetivo:** Validar el alta, consulta y actualización de proveedores, su relación con tipos de servicio/zonas y las validaciones de datos.

@@ -1,6 +1,6 @@
 # Reporte de ejecución HU-03 — Zonas de cobertura y documentos requeridos
 
-- **Fecha:** 2026-12-01
+- **Fecha:** 2026-12-02
 - **Responsable:** Gestión de Integración y Testing
 - **Entorno:** Python 3.12.10 (`venv`), pytest 9.2.0, SQLite (memoria + archivo para smoke)
 - **Objetivo:** Validar el CRUD de zonas de cobertura (centro, radio, estado), restricciones de autorización y la configuración de documentos requeridos por tipo de servicio.

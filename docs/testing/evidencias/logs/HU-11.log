@@ -4,20 +4,23 @@ cachedir: .pytest_cache
 rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
 configfile: pytest.ini
 plugins: anyio-4.16.0
-collecting ... collected 12 items
+collecting ... collected 15 items
 
-tests/test_hu11_registro_vehiculos.py::test_registrar_vehiculo_valido PASSED [  8%]
-tests/test_hu11_registro_vehiculos.py::test_normaliza_placa_antes_de_guardar PASSED [ 16%]
-tests/test_hu11_registro_vehiculos.py::test_no_registra_placa_duplicada PASSED [ 25%]
-tests/test_hu11_registro_vehiculos.py::test_rechaza_placa_con_formato_invalido PASSED [ 33%]
-tests/test_hu11_registro_vehiculos.py::test_rechaza_propietario_enviado_en_body PASSED [ 41%]
-tests/test_hu11_registro_vehiculos.py::test_requiere_autenticacion PASSED [ 50%]
-tests/test_hu11_registro_vehiculos.py::test_rechaza_tipo_de_vehiculo_inexistente PASSED [ 58%]
-tests/test_hu11_registro_vehiculos.py::test_actualiza_vehiculo_del_propietario PASSED [ 66%]
-tests/test_hu11_registro_vehiculos.py::test_no_actualiza_vehiculo_de_otro_propietario PASSED [ 75%]
-tests/test_hu11_registro_vehiculos.py::test_actualizar_vehiculo_inexistente_devuelve_404 PASSED [ 83%]
-tests/test_hu11_registro_vehiculos.py::test_rechaza_kilometraje_negativo PASSED [ 91%]
-tests/test_hu11_registro_vehiculos.py::test_rechaza_anio_futuro_fuera_del_rango PASSED [100%]
+tests/test_hu11_registro_vehiculos.py::test_registrar_vehiculo_valido PASSED [  6%]
+tests/test_hu11_registro_vehiculos.py::test_normaliza_placa_antes_de_guardar PASSED [ 13%]
+tests/test_hu11_registro_vehiculos.py::test_no_registra_placa_duplicada PASSED [ 20%]
+tests/test_hu11_registro_vehiculos.py::test_rechaza_placa_con_formato_invalido PASSED [ 26%]
+tests/test_hu11_registro_vehiculos.py::test_rechaza_propietario_enviado_en_body PASSED [ 33%]
+tests/test_hu11_registro_vehiculos.py::test_requiere_autenticacion PASSED [ 40%]
+tests/test_hu11_registro_vehiculos.py::test_rechaza_tipo_de_vehiculo_inexistente PASSED [ 46%]
+tests/test_hu11_registro_vehiculos.py::test_actualiza_vehiculo_del_propietario PASSED [ 53%]
+tests/test_hu11_registro_vehiculos.py::test_actualizar_vehiculo_sin_kilometraje_conserva_valor PASSED [ 60%]
+tests/test_hu11_registro_vehiculos.py::test_no_actualiza_vehiculo_de_otro_propietario PASSED [ 66%]
+tests/test_hu11_registro_vehiculos.py::test_actualizar_vehiculo_inexistente_devuelve_404 PASSED [ 73%]
+tests/test_hu11_registro_vehiculos.py::test_rechaza_kilometraje_negativo PASSED [ 80%]
+tests/test_hu11_registro_vehiculos.py::test_rechaza_anio_futuro_fuera_del_rango PASSED [ 86%]
+tests/test_hu11_registro_vehiculos.py::test_main_registra_routers_hu06_y_hu11_en_openapi PASSED [ 93%]
+tests/test_hu11_registro_vehiculos.py::test_indice_placa_activa_sqlite_permite_reutilizar_placa_inactiva PASSED [100%]
 
 ============================== warnings summary ===============================
 venv\Lib\site-packages\starlette\formparsers.py:12
@@ -29,4 +32,4 @@ venv\Lib\site-packages\starlette\testclient.py:41
     [], typing.ContextManager[anyio.abc.BlockingPortal]
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
-======================= 12 passed, 2 warnings in 3.30s ========================
+======================= 15 passed, 2 warnings in 3.75s ========================
