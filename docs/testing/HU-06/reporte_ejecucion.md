@@ -31,5 +31,12 @@
 
 ## Observaciones
 
-- El router `tarifario_router` NO está registrado en `main.py`: el test lo incluye manualmente, por lo que la suite pasa pero los endpoints no se exponen en la app real (ver **DEF-03**).
+- En la ejecución inicial, el router `tarifario_router` no estaba registrado en `main.py`; el test lo incluía manualmente, por lo que los endpoints no se exponían en la aplicación real (DEF-03). Esta situación fue corregida posteriormente en la rama `fix/qa-hu06-hu11`.
 - La implementación no expone eliminación de tarifario ni de métodos de pago; la regla de no-eliminación en uso no aplica al contrato actual.
+
+## Seguimiento posterior del QA — 2026-12-01
+
+- Se registró `tarifario_router` en `main.py` para que los endpoints de HU-06 queden expuestos en la aplicación.
+- Se incorporó una prueba de integración para verificar el registro de los routers de HU-06 y HU-11 en OpenAPI.
+- La prueba de integración fue ejecutada satisfactoriamente dentro de la validación conjunta de HU-06 y HU-11.
+- Las correcciones están en la rama `fix/qa-hu06-hu11` y todavía están pendientes de integración en `development`.

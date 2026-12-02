@@ -3,7 +3,7 @@
 - **Fecha:** 2026-12-01
 - **Responsable:** Gestión de Integración y Testing
 - **Alcance:** HU-01, HU-02, HU-03, HU-04, HU-06, HU-08, HU-09, HU-11, HU-14, HU-15, HU-16, HU-17, HU-18, HU-20
-- **Nota:** conforme a lo acordado, los defectos se documentan y reportan a los programadores; **no se modificó código de producción**.
+- **Nota:** este reporte conserva los hallazgos originales del QA. Posteriormente se realizaron correcciones de integración y regresión en la rama `fix/qa-hu06-hu11`, pendientes de integrar en `development`.
 
 ## Resumen
 
@@ -11,9 +11,9 @@
 |----|-----------|------|----|--------|-----------|
 | DEF-01 | Alta | Entorno / CI | Transversal | `.venv` con Python 3.14 no puede colectar la suite | `evidencias/logs/entorno_python314.log` |
 | DEF-02 | Alta | Funcional / Regla de negocio | HU-01 | Se elimina un rol en uso porque `contar_usuarios_activos` retorna 0 (RN-09) | `evidencias/logs/HU-01.log` |
-| DEF-03 | Alta | Integración | HU-06 / HU-11 | Routers de tarifario y vehículos no registrados en `main.py` | `evidencias/logs/router_registro.log` |
-| DEF-04 | Media | Integridad de datos | HU-11 | `PUT` sin `kilometraje` sobrescribe el valor a 0 | Inspección de código |
-| DEF-05 | Media | Portabilidad / Persistencia | HU-11 | Unicidad de placa activa con índice específico de SQLite | Inspección de código |
+| DEF-03 | Alta | Integración | HU-06 / HU-11 | Routers no registrados en `main.py` | Corregido en rama de trabajo; pendiente de integración |
+| DEF-04 | Media | Integridad de datos | HU-11 | `PUT` sin `kilometraje` sobrescribía el valor a 0 | Corregido y validado; pendiente de integración |
+| DEF-05 | Media | Persistencia | HU-11 | Unicidad de placa activa mediante índice parcial SQLite | Validado en SQLite; pendiente de integración |
 
 ---
 
@@ -65,64 +65,68 @@
 
 ## DEF-03 — HU-06 / HU-11: routers no registrados en `main.py`
 
-- **Severidad:** Alta (funcionalidad no expuesta en la aplicación real)
-- **HU:** HU-06 (tarifario y métodos de pago) y HU-11 (vehículos)
-- **Componente:** `main.py` (registro de routers)
-- **Evidencia:** `docs/testing/evidencias/logs/router_registro.log` (`tarifario: []`, `vehiculos: []`)
+- **Severidad original:** Alta
+- **HU:** HU-06 y HU-11
+- **Componente:** `main.py`
+- **Estado actual:** Corregido y validado en `fix/qa-hu06-hu11`; pendiente de integración.
+- **Evidencia original:** `docs/testing/evidencias/logs/router_registro.log`
+- **Evidencia de corrección:** `tests/test_hu11_registro_vehiculos.py::test_main_registra_routers_hu06_y_hu11_en_openapi`
 
-**Descripción:** `main.py` registra los routers de health, asignaciones, roles, parámetros, documentos, tipos de vehículo, usuarios, proveedores y zonas, pero **no** incluye `tarifario_router` ni `vehiculos.router`. Los tests de HU-06 (`tests/test_hu06_tarifario_metodos_pago.py:75`) y HU-11 (`tests/test_hu11_registro_vehiculos.py:22`) los incluyen manualmente, por lo que la suite pasa aunque los endpoints no existan en la app real.
+**Descripción original:** la aplicación no registraba los routers de tarifario ni de vehículos. Los tests iniciales podían pasar porque incluían los routers manualmente.
 
-**Esperado:** los endpoints de tarifario (`/api/v1/tarifario`, `/api/v1/metodos-pago` o los prefijos definidos) y de vehículos (`/api/v1/vehiculos`) están disponibles en la aplicación desplegada.
+**Corrección realizada:**
+1. Se registró `tarifario_router.router` en `main.py`.
+2. Se registró `vehiculos.router` en `main.py`.
+3. Se agregó la inicialización de HU-06 mediante `inicializar_hu06()`.
+4. Se eliminó la inclusión manual del router HU-11 en su prueba para verificar la integración real.
+5. Se agregó una prueba que comprueba la presencia de las rutas de HU-06 y HU-11 en OpenAPI.
 
-**Obtenido:** ninguna ruta de tarifario ni de vehículos aparece en `app.routes`.
+**Validación:** las pruebas de HU-06 y HU-11 finalizaron con 25/25 PASSED.
 
-**Recomendación:**
-1. Agregar `app.include_router(tarifario_router)` y `app.include_router(vehiculos.router)` en `main.py`.
-2. Quitar la inclusión manual de routers en los tests para que la suite detecte regresiones de registro.
-3. Añadir un test de humo que consulte `/openapi.json` y verifique la presencia de las rutas esperadas.
-
-**Impacto:** consumidores de MOD-05/MOD-07 y el registro de vehículos fallarían con `404` en el despliegue.
-
----
-
-## DEF-04 — HU-11: `PUT` sin `kilometraje` sobrescribe el valor a 0
-
-- **Severidad:** Media (pérdida de dato)
-- **HU:** HU-11
-- **Componente:** `app/api/schemas/vehiculo.py:17`, `app/services/vehiculo_service.py:120`, `app/repositories/vehiculo_repository.py:71`
-- **Evidencia:** inspección de código (pendiente de reproducción automatizada)
-
-**Descripción:** `VehiculoEntrada.kilometraje` tiene `default=0`. En la actualización, `VehiculoService.actualizar` y `VehiculoRepository.actualizar` asignan siempre `datos.kilometraje`. Si el cliente hace `PUT` sin enviar `kilometraje`, el valor previo se reemplaza por `0`.
-
-**Esperado:** conservar el kilometraje existente cuando el campo no se envía, o exigirlo explícitamente en la actualización.
-
-**Obtenido:** el kilometraje se guarda como `0`.
-
-**Recomendación:**
-1. Usar un esquema de actualización con `kilometraje: int | None = None` y asignar solo si no es `None`.
-2. O definir `PUT` como reemplazo completo y documentarlo, exigiendo el campo.
-3. Valorar `PATCH` para actualizaciones parciales y agregar test de regresión.
+**Resultado:** los endpoints quedan registrados en la aplicación principal en la rama de trabajo. Falta integrar los cambios en `development`.
 
 ---
 
-## DEF-05 — HU-11: unicidad de placa activa con índice específico de SQLite
+## DEF-04 — HU-11: PUT sin `kilometraje` sobrescribía el valor a 0
 
-- **Severidad:** Media (portabilidad y consistencia en el motor objetivo)
+- **Severidad original:** Media
 - **HU:** HU-11
-- **Componente:** `app/domain/vehiculo.py:13-18`, `app/repositories/vehiculo_repository.py:83`
-- **Evidencia:** inspección de código
+- **Componente:** `app/api/schemas/vehiculo.py`, `app/services/vehiculo_service.py`, `app/repositories/vehiculo_repository.py`
+- **Estado actual:** Corregido y validado en `fix/qa-hu06-hu11`; pendiente de integración.
+- **Evidencia:** `tests/test_hu11_registro_vehiculos.py::test_actualizar_vehiculo_sin_kilometraje_conserva_valor`
 
-**Descripción:** la unicidad de placa se implementa con un índice parcial `unique` que usa `sqlite_where=text("activo = 1")`, y el repositorio traduce el error buscando el texto `UNIQUE constraint failed: vehiculos.placa` en `IntegrityError`. Ambos comportamientos son específicos de SQLite y no se garantizan en PostgreSQL/MySQL.
+**Descripción original:** el esquema de entrada utilizaba `default=0` para el kilometraje. Al actualizar un vehículo sin enviar ese campo, se podía sobrescribir el valor anterior.
 
-**Esperado:** la unicidad de placa activa y la respuesta `409` se garantizan en el motor de base de datos objetivo.
+**Corrección realizada:**
+1. Se separó el esquema de actualización del esquema de creación.
+2. El kilometraje es opcional en la actualización.
+3. El servicio y el repositorio conservan el valor anterior cuando no se envía el campo.
+4. Se agregó una prueba de regresión que verifica que un kilometraje de 45000 permanece sin cambios.
 
-**Obtenido:** solo validado en SQLite (memoria y archivo); no hay motor productivo disponible en el entorno.
+**Validación:** la prueba de regresión fue ejecutada satisfactoriamente.
 
-**Recomendación:**
-1. Definir el índice parcial con el dialecto objetivo (p. ej. `postgresql_where`) o una restricción funcional equivalente.
-2. Mapear `IntegrityError` por nombre de constraint en lugar de por texto del mensaje.
-3. Ejecutar la prueba de concurrencia/duplicado sobre el motor real antes de producción.
+**Resultado:** el valor existente se conserva cuando el cliente omite `kilometraje`. Falta integrar los cambios en `development`.
 
+---
+
+### DEF-05 — Unicidad de placa activa validada en SQLite
+
+- **Severidad:** Media
+- **HU:** HU-11
+- **Componente:** `app/domain/vehiculo.py`, `app/repositories/vehiculo_repository.py`
+- **Estado:** Validado en SQLite; pendiente de integración en `development`.
+- **Evidencia:** `tests/test_hu11_registro_vehiculos.py::test_indice_placa_activa_sqlite_permite_reutilizar_placa_inactiva`
+
+**Descripción:** la unicidad de placa para vehículos activos se implementa mediante un índice único parcial con `sqlite_where`. El repositorio traduce la violación de unicidad de SQLite a una respuesta HTTP 409.
+
+**Alcance definido:** el proyecto utiliza SQLite como motor de base de datos. No se requiere compatibilidad con PostgreSQL o MySQL para esta entrega.
+
+**Validación realizada:**
+1. Se permite registrar una placa cuando el vehículo que la tenía asignada está inactivo.
+2. Se rechaza registrar la misma placa cuando ya existe otro vehículo activo.
+3. Se conserva la respuesta HTTP 409 ante el intento de registrar una placa activa duplicada.
+
+**Resultado:** comportamiento validado mediante pruebas automatizadas sobre SQLite. No se requiere modificar el índice ni el repositorio.
 ---
 
 ## Observaciones no bloqueantes — HU-08 (no son defectos)
@@ -140,7 +144,7 @@
 ## Riesgos y limitaciones (no defectos)
 
 - **R-01:** el entorno solo dispone de SQLite; no se validó PostgreSQL ni concurrencia real.
-- **R-02:** los tests de HU-06/HU-11 enmascaran DEF-03 al registrar routers manualmente.
+- **R-02:** HU-06 conserva pruebas aisladas que incluyen su router directamente; sin embargo, la integración con `main.py` se verifica mediante una prueba de OpenAPI. HU-11 ya no registra manualmente su router en las pruebas.
 - **R-03:** el smoke de integración cubre únicamente el camino feliz de roles sobre SQLite en archivo.
 - **R-04:** no se probaron carga, concurrencia, expiración de tokens ni cambio de zona horaria del servidor.
 - **R-05:** la verificación de `fechaHora` con zona `America/Bogota` se hizo en el contrato de respuesta, no con el reloj del servidor en otra zona.

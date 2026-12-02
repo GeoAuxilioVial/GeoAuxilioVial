@@ -12,11 +12,14 @@ from app.api.routers import (
 	parametros_auxilio,
 	proveedor_router,
 	roles,
+	tarifario_router,
 	tipos_vehiculo,
+	vehiculos,
 	usuario_router,
 	zonas_cobertura_router,
 )
 from app.api.routers.parametros_auxilio import inicializar_parametros_auxilio
+from app.api.routers.tarifario_router import inicializar_hu06
 from app.core.config import settings
 from app.core.database import SessionLocal
 from app.core.errors import registrar_manejadores
@@ -89,6 +92,8 @@ app.include_router(roles.router)
 app.include_router(parametros_auxilio.router)
 app.include_router(documentos_requeridos_router.router)
 app.include_router(tipos_vehiculo.router)
+app.include_router(tarifario_router.router)
+app.include_router(vehiculos.router)
 app.include_router(usuario_router.router)
 app.include_router(usuario_router.perfil_router)
 app.include_router(proveedor_router.router)
@@ -97,6 +102,7 @@ app.include_router(zonas_cobertura_router.router)
 
 inicializar_catalogo()
 inicializar_parametros_auxilio()
+inicializar_hu06()
 
 with SessionLocal() as db:
 	sembrar_documentos_base(db)

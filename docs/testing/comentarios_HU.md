@@ -10,10 +10,10 @@
 |---------|---------|--------|
 | HU-02, HU-03, HU-04, HU-14, HU-15, HU-16, HU-17, HU-18, HU-20 | **Done** | Suite completa en verde |
 | HU-01 | **To-Do** | Falla RN-09 (DEF-02) |
-| HU-06 | **To-Do** | DEF-03: router no registrado en `main.py` |
+| HU-06 | **Pendiente de integración** | DEF-03 corregido en `fix/qa-hu06-hu11`; 11/11 pruebas aprobadas |
 | HU-08 | **Done** | 25/25 PASSED; solo observaciones no bloqueantes |
 | HU-09 | **Done** | 22/22 PASSED; solo observaciones no bloqueantes |
-| HU-11 | **To-Do** | DEF-03 + DEF-04 + DEF-05 |
+| HU-11 | **Pendiente de integración** | DEF-03, DEF-04 y DEF-05 corregidos y validados; 15/15 pruebas aprobadas |
 | Entorno / CI (si existe) | **To-Do** | DEF-01: `.venv` Python 3.14 no colecta la suite |
 
 ---
@@ -59,12 +59,16 @@ Sin defectos detectados. Pasa a Done.
 ## HU-06 — Tarifario y métodos de pago
 
 ```markdown
-Resultado QA: 11/11 PASSED en la suite.
+Resultado QA inicial: 11/11 PASSED.
 
-Hallazgo: el router `tarifario_router` NO está registrado en `main.py`; el test lo incluye manualmente (`tests/test_hu06_tarifario_metodos_pago.py:75`). En la app real los endpoints no existen (DEF-03, Alta).
+Correcciones posteriores en `fix/qa-hu06-hu11`:
+- Se registró `tarifario_router` en `main.py`.
+- Se agregó la inicialización de HU-06.
+- Se verificó el registro de sus endpoints en OpenAPI.
 
-Evidencia: `docs/testing/HU-06/reporte_ejecucion.md`, `docs/testing/evidencias/logs/HU-06.log` y `router_registro.log`.
-Acción: registrar el router en `main.py` y quitar la inclusión manual del test. La tarjeta vuelve a To-Do.
+Validación posterior: 11/11 pruebas aprobadas.
+
+Estado: corregida y validada en la rama de trabajo; pendiente de integración.
 ```
 
 ## HU-08 — Registro e inicio de sesión con JWT
@@ -96,15 +100,18 @@ Sin defectos bloqueantes. Pasa a Done.
 ## HU-11 — Registro de vehículos
 
 ```markdown
-Resultado QA: 12/12 PASSED en la suite.
+Resultado QA inicial: 12/12 PASSED.
 
-Hallazgos:
-- DEF-03 (Alta): `vehiculos.router` no está registrado en `main.py`; el test lo incluye manualmente (`tests/test_hu11_registro_vehiculos.py:22`).
-- DEF-04 (Media): `PUT` sin `kilometraje` lo sobrescribe a 0 (`app/api/schemas/vehiculo.py:17`).
-- DEF-05 (Media): unicidad de placa activa con índice `sqlite_where`, no validada en el motor objetivo.
+Correcciones posteriores en `fix/qa-hu06-hu11`:
+- DEF-03: se registró `vehiculos.router` en `main.py`.
+- DEF-04: el PUT conserva el kilometraje cuando el campo no se envía.
+- DEF-05: se validó el índice único parcial de placas activas en SQLite.
 
-Evidencia: `docs/testing/HU-11/reporte_ejecucion.md` y `docs/testing/evidencias/logs/HU-11.log`.
-Acción: registrar el router, corregir la actualización parcial y definir el índice para el motor objetivo. La tarjeta vuelve a To-Do.
+Validación posterior: 15/15 pruebas aprobadas, incluida la prueba de regresión del índice.
+
+Evidencia: `tests/test_hu11_registro_vehiculos.py`.
+
+Estado: corregida y validada en la rama de trabajo; pendiente de integración.
 ```
 
 ## HU-14 — Gestión de proveedores

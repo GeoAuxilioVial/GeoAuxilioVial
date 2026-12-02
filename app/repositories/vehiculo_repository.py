@@ -61,14 +61,17 @@ class VehiculoRepository:
         marca: str,
         modelo: str,
         anio: int,
-        kilometraje: int,
+        kilometraje: int | None,
         tipo_vehiculo_id: str,
     ) -> Vehiculo:
         vehiculo.placa = placa
         vehiculo.marca = marca
         vehiculo.modelo = modelo
         vehiculo.anio = anio
-        vehiculo.kilometraje = kilometraje
+
+        if kilometraje is not None:
+            vehiculo.kilometraje = kilometraje
+
         vehiculo.tipo_vehiculo_id = tipo_vehiculo_id
         return self._guardar(vehiculo)
 

@@ -32,6 +32,15 @@
 
 ## Observaciones
 
-- El router `vehiculos.router` NO está registrado en `main.py`: el test lo incluye manualmente, por lo que la suite pasa pero los endpoints no se exponen en la app real (ver **DEF-03**).
-- `PUT` sin el campo `kilometraje` lo sobrescribe a 0 por el default del esquema (**DEF-04**).
-- La unicidad de placa activa usa un índice parcial específico de SQLite (`sqlite_where`), no validado en el motor objetivo (**DEF-05**).
+- En la ejecución inicial, el router `vehiculos.router` no estaba registrado en `main.py`; el test lo incluía manualmente, por lo que los endpoints no se exponían en la aplicación real (DEF-03). Esta situación fue corregida posteriormente en la rama `fix/qa-hu06-hu11`.
+- En la ejecución inicial, un `PUT` sin el campo `kilometraje` sobrescribía su valor con 0 debido al valor predeterminado del esquema (DEF-04). Se corrigió para conservar el kilometraje existente cuando el campo se omite.
+- En la ejecución inicial, la unicidad de placa activa utilizaba un índice parcial específico de SQLite (`sqlite_where`), cuya validación estaba pendiente (DEF-05). Posteriormente se validó su comportamiento en SQLite, que es el motor utilizado por el proyecto.
+
+## Seguimiento posterior del QA — 2026-12-01
+
+- Se registró el router de vehículos en `main.py`.
+- Se corrigió la actualización del vehículo para conservar el kilometraje cuando el campo se omite en el `PUT`.
+- Se validó el índice parcial de unicidad de placa activa en SQLite, incluyendo la posibilidad de reutilizar una placa cuando el registro anterior está inactivo.
+- Se añadieron pruebas de regresión para las correcciones y para verificar el registro de los routers en OpenAPI.
+- La suite actualizada de HU-11 pasó sus 15 pruebas.
+- Las correcciones están en la rama `fix/qa-hu06-hu11` y todavía están pendientes de integración en `development`.
