@@ -14,12 +14,14 @@ from app.api.routers import (
     roles,
     tipos_vehiculo,
     usuario_router,
+    vehiculos,
     zonas_cobertura_router,
 )
 from app.api.routers.parametros_auxilio import inicializar_parametros_auxilio
 from app.core.config import settings
 from app.core.database import SessionLocal
 from app.core.errors import registrar_manejadores
+from app.core.migrations import migrar_estado_operativo_vehiculos
 from app.repositories import tipo_vehiculo_repository  # noqa: F401
 from app.services.asignacion_service import expirar_asignaciones_vencidas
 from app.services.documentos_requeridos_service import sembrar_documentos_base
@@ -89,12 +91,14 @@ app.include_router(roles.router)
 app.include_router(parametros_auxilio.router)
 app.include_router(documentos_requeridos_router.router)
 app.include_router(tipos_vehiculo.router)
+app.include_router(vehiculos.router)
 app.include_router(usuario_router.router)
 app.include_router(usuario_router.perfil_router)
 app.include_router(proveedor_router.router)
 app.include_router(proveedor_router.backoffice_router)
 app.include_router(zonas_cobertura_router.router)
 
+migrar_estado_operativo_vehiculos()
 inicializar_catalogo()
 inicializar_parametros_auxilio()
 
