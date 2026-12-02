@@ -99,3 +99,30 @@ venv\Scripts\python.exe -m pytest tests -q --junitxml=docs\testing\evidencias\lo
 - [ ] Confirmar base del PR (`development` vs `staging`)
 - [ ] Decidir si DEF-04 y DEF-05 se cubren con tests de regresión (snippets en `docs/testing/tests_regresion_def04_def05.md`)
 ```
+
+## Seguimiento posterior del QA — 2026-12-01
+
+Después de la ejecución inicial documentada en este PR, se creó la rama `fix/qa-hu06-hu11` a partir de `development` para corregir los defectos DEF-03, DEF-04 y DEF-05.
+
+### Correcciones realizadas
+
+| Defecto | Corrección | Validación |
+|---------|------------|------------|
+| DEF-03 | Registro de los routers HU-06 y HU-11 en `main.py` e inicialización de HU-06. | Verificación de endpoints en OpenAPI y pruebas de HU-06/HU-11. |
+| DEF-04 | El PUT conserva el kilometraje existente cuando no se envía ese campo. | Prueba de regresión aprobada. |
+| DEF-05 | Se conserva el índice único parcial para SQLite y se valida su comportamiento. | Prueba de reutilización de placa inactiva y rechazo de placa activa duplicada. |
+
+### Pruebas posteriores
+
+- HU-06 y HU-11: **25/25 PASSED**.
+- HU-11: **15/15 PASSED**, incluidas las pruebas de regresión.
+- Los cambios están en `fix/qa-hu06-hu11`.
+- No se han integrado todavía en `development`.
+
+### Estado pendiente
+
+- DEF-01: incompatibilidad del entorno Python 3.14, fuera del alcance de esta corrección.
+- DEF-02: incumplimiento de RN-09 en HU-01, pendiente de atención por el equipo responsable.
+- DEF-03, DEF-04 y DEF-05: corregidos y validados en la rama de trabajo, pendientes de integración.
+
+**Nota:** los resultados y el checklist del PR original corresponden a la ejecución inicial de QA. Este seguimiento registra las correcciones posteriores sin modificar esa evidencia histórica.

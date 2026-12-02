@@ -63,7 +63,7 @@ class VehiculoService:
         if datos.anio < 1886 or datos.anio > date.today().year + 1:
             raise ErrorNegocio(422, "El año del vehículo no es válido")
 
-        if datos.kilometraje < 0:
+        if datos.kilometraje is not None and datos.kilometraje < 0:
             raise ErrorNegocio(422, "El kilometraje no puede ser negativo")
 
         self._validar_tipo(datos.tipoVehiculoId)

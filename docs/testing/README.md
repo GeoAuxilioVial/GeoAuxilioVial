@@ -20,10 +20,14 @@ Documentación y evidencias de la ejecución de pruebas de las HU-01, 02, 03, 04
 ## Reproducción
 
 ```powershell
-venv\Scripts\python.exe -m pytest tests -q --junitxml=docs\testing\evidencias\logs\junit.xml
-venv\Scripts\python.exe docs\testing\generar_reportes.py
+py -3.12 -m pytest tests -q --junitxml=docs\testing\evidencias\logs\junit.xml
+py -3.12 docs\testing\generar_reportes.py
 ```
 
-## Nota de entorno
+## Nota de entorno y estado de las correcciones
 
-El `.venv` original (Python 3.14.3) no colecta la suite por incompatibilidad con SQLAlchemy 2.0.30 (DEF-01). Usar `venv\Scripts\python.exe` (Python 3.12.10). No se modificó código de producción: los defectos se reportan en `defectos.md`.
+El entorno original `.venv` (Python 3.14.3) presentó incompatibilidad con SQLAlchemy 2.0.30 (DEF-01). Para ejecutar las pruebas se utilizó Python 3.12.10.
+
+La ejecución inicial documentó los defectos encontrados en `defectos.md`. Posteriormente se corrigieron DEF-03, DEF-04 y DEF-05 en la rama `fix/qa-hu06-hu11`, con las pruebas de regresión correspondientes.
+
+Estas correcciones todavía están pendientes de integración en `development`. DEF-01 y DEF-02 continúan pendientes.
