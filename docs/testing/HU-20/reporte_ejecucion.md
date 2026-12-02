@@ -1,6 +1,6 @@
 # Reporte de ejecución HU-20 — Asignaciones de servicio
 
-- **Fecha:** 2026-12-01
+- **Fecha:** 2026-12-02
 - **Responsable:** Gestión de Integración y Testing
 - **Entorno:** Python 3.12.10 (`venv`), pytest 9.2.0, SQLite (memoria + archivo para smoke)
 - **Objetivo:** Validar la creación y consulta de asignaciones de servicio, reglas de expiración automática y control de estados.
@@ -42,4 +42,4 @@
 
 ## Observaciones
 
-- Sin defectos detectados en la ejecución.
+- 22/22 casos PASSED (regresión de HU-20 sobre la rama con HU-22).

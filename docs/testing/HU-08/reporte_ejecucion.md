@@ -1,6 +1,6 @@
 # Reporte de ejecución HU-08 — Registro e inicio de sesión con JWT
 
-- **Fecha:** 2026-12-01
+- **Fecha:** 2026-12-02
 - **Responsable:** Gestión de Integración y Testing
 - **Entorno:** Python 3.12.10 (`venv`), pytest 9.2.0, SQLite (memoria + archivo para smoke)
 - **Objetivo:** Validar registro e inicio de sesión: validaciones, unicidad normalizada de correo, rol CLIENTE por defecto, hash adaptativo, emisión y firma de JWT con expiración, contrato JSON y errores 400/401/409/422/429 con límite de intentos.

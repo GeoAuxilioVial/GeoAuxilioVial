@@ -1,7 +1,7 @@
 # Comentarios por HU y movimiento de tarjetas
 
 - **Fecha:** 2026-12-02
-- **Rama:** `qa/HU-06-HU-11`
+- **Rama:** `qa/HU-06-HU-11` (actualizada con `development` tras integrar #77)
 - **Evidencia general:** `docs/testing/resumen_general.md` y `docs/testing/defectos.md`
 
 ## Movimiento de tarjetas
@@ -12,8 +12,9 @@
 | HU-01 | **To-Do** | Falla RN-09 (DEF-02) |
 | HU-06 | **Done** | DEF-03 corregido, integrado y revalidado; 11/11 pruebas aprobadas |
 | HU-08 | **Done** | 25/25 PASSED; solo observaciones no bloqueantes |
-| HU-09 | **Done** | 22/22 PASSED; solo observaciones no bloqueantes |
+| HU-09 | **Done** | 30/30 PASSED; solo observaciones no bloqueantes |
 | HU-11 | **Done** | DEF-03, DEF-04 y DEF-05 corregidos, integrados y revalidados; 15/15 pruebas aprobadas |
+| HU-22 | **To-Do / En revisión** | 19/21 PASSED; DEF-06 (pago/MOD-07), DEF-07 (cierre por plazo) y DEF-08 (422 vs 409) |
 | Entorno / CI (si existe) | **To-Do** | DEF-01: `.venv` Python 3.14 no colecta la suite |
 
 ---
@@ -85,7 +86,7 @@ Sin defectos bloqueantes. Pasa a Done.
 ## HU-09 — Gestión de perfiles de usuario
 
 ```markdown
-Resultado QA: 22/22 PASSED (14 funcionales existentes en `test_perfil.py` + 8 de contrato en `test_hu09_perfil_contract.py`).
+Resultado QA: 30/30 PASSED (22 en `test_perfil.py` + 8 de contrato en `test_hu09_perfil_contract.py`).
 
 Cubre: GET/PUT solo sobre el usuario del token, campos permitidos y editables (`nombre`, `telefono`), persistencia y respuesta completa, 401 para token ausente/inválido/vencido, 422 para `roles`/`correo` no editables, campos desconocidos y obligatorios ausentes, 400 para JSON mal formado, rechazo sin cambios parciales y sobre JSON con `fechaHora` -05:00.
 
@@ -162,6 +163,25 @@ Resultado QA: 22/22 PASSED.
 
 Evidencia: `docs/testing/HU-20/reporte_ejecucion.md` y `docs/testing/evidencias/logs/HU-20.log`.
 Sin defectos detectados. Pasa a Done.
+```
+
+## HU-22 — Cierre formal del servicio de auxilio
+
+```markdown
+Resultado QA: 19/21 PASSED; 2 FAILED. Suite completa: 285 casos → 282 PASSED, 3 FAILED.
+
+Cubre: finalización por el proveedor, cierre por el cliente, rol CLIENTE, identidad del token, finalización previa, estado ACEPTADA, transición a COMPLETADO, registro de cierre, auditoría, duplicados, 400/401/403/404/409/422 y sobre JSON.
+
+Fallas:
+- DEF-06 (Alta): la respuesta no incluye `estadoPago` ni solicita a MOD-07 la liberación/captura; no se puede validar el fallo de pago ni `PENDIENTE_LIBERACION`.
+- DEF-08 (Media): la HU espera 422 para estado no cerrable; la implementación responde 409 `TRANSICION_INVALIDA` (sin cambiar estado).
+
+Brecha adicional: DEF-07 (Alta), no existe cierre automático por vencimiento del plazo.
+
+Observaciones: el cierre duplicado responde 409 `TRANSICION_INVALIDA` y los 409 incluyen `datos.codigo`; no existían pruebas HU-22 en ninguna rama/ref pese a la afirmación del programador.
+
+Evidencia: `docs/testing/HU-22/reporte_ejecucion.md` y `docs/testing/evidencias/logs/HU-22.log`.
+Acción: implementar la integración con MOD-07, el cierre por plazo y definir el contrato 422/409. La tarjeta vuelve a To-Do.
 ```
 
 ## Entorno / CI (si existe tarjeta)

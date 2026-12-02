@@ -70,7 +70,7 @@ INFO: dict[str, dict] = {
         "archivos": ["tests/test_perfil.py", "tests/test_hu09_perfil_contract.py"],
         "comando": r"venv\Scripts\python.exe -m pytest tests\test_perfil.py tests\test_hu09_perfil_contract.py -v",
         "observaciones": [
-            "22/22 casos PASSED (14 funcionales existentes + 8 de contrato).",
+            "30/30 casos PASSED (22 en `test_perfil.py` + 8 de contrato en `test_hu09_perfil_contract.py`).",
             "Se verifican el sobre JSON y `fechaHora` con zona -05:00 en GET/PUT exitosos y en 400/401/422.",
             "Se valida aislamiento por identidad: GET y PUT solo operan sobre el usuario del token; el PUT de otra identidad no modifica el perfil ajeno.",
             "El caso 500 no se automatizó porque `APP_DEBUG=true` hace que Starlette devuelva la traza en lugar del sobre; el manejador controlado existe en `app/core/errors.py` (confirmar `debug=false` en despliegue).",
@@ -133,7 +133,20 @@ INFO: dict[str, dict] = {
         "objetivo": "Validar la creación y consulta de asignaciones de servicio, reglas de expiración automática y control de estados.",
         "archivos": ["tests/test_asignaciones.py"],
         "comando": r"venv\Scripts\python.exe -m pytest tests\test_asignaciones.py -v",
-        "observaciones": ["Sin defectos detectados en la ejecución."],
+        "observaciones": ["22/22 casos PASSED (regresión de HU-20 sobre la rama con HU-22)."],
+    },
+    "HU-22": {
+        "titulo": "Cierre formal del servicio de auxilio",
+        "objetivo": "Validar la finalización por el proveedor y la confirmación de cierre por el cliente: autorización por rol e identidad, transiciones de estado, idempotencia/duplicados, contrato JSON, auditoría y coordinación con pagos (MOD-07).",
+        "archivos": ["tests/test_hu22_cierre_auxilio.py"],
+        "comando": r"venv\Scripts\python.exe -m pytest tests\test_hu22_cierre_auxilio.py -v",
+        "observaciones": [
+            "21 casos: 19 PASSED y 2 FAILED. Los fallos evidencian **DEF-06** (la respuesta no incluye `estadoPago` ni se integra con MOD-07) y **DEF-08** (la HU exige 422 para estado no cerrable; la implementación responde 409).",
+            "Se validan la finalización del proveedor, el cierre por el cliente, el rol requerido, la identidad del token, la finalización previa, el estado `ACEPTADA`, la transición a `COMPLETADO`, el registro de cierre y la auditoría.",
+            "No se implementó el cierre automático por vencimiento del plazo (**DEF-07**): no existe configuración de plazo ni tarea de expiración.",
+            "El cierre duplicado responde 409 `TRANSICION_INVALIDA` y los 409 incluyen `datos.codigo`; la HU no define un código específico para el duplicado (observación no bloqueante).",
+            "No existían pruebas de HU-22 en ninguna rama/ref, pese a la afirmación del programador de 14 pruebas aprobadas; este archivo fue creado por QA.",
+        ],
     },
 }
 

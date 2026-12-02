@@ -1,11 +1,11 @@
-﻿........................................................F............... [ 28%]
-........................................................................ [ 56%]
-........................................................................ [ 85%]
-.....................................                                    [100%]
+﻿........................................................F............... [ 25%]
+.............................................................F..F....... [ 50%]
+........................................................................ [ 75%]
+.....................................................................    [100%]
 ================================== FAILURES ===================================
 _____________ test_no_elimina_rol_en_uso_por_usuario_activo_rn09 ______________
 
-contexto = (<starlette.testclient.TestClient object at 0x000001F0986AB800>, sessionmaker(class_='Session', autocommit=False, bind=Engine(sqlite://), autoflush=False, expire_on_commit=True))
+contexto = (<starlette.testclient.TestClient object at 0x0000020A0871ABA0>, sessionmaker(class_='Session', autocommit=False, bind=Engine(sqlite://), autoflush=False, expire_on_commit=True))
 
     def test_no_elimina_rol_en_uso_por_usuario_activo_rn09(contexto):
         client, Sesion = contexto
@@ -32,6 +32,45 @@ E       assert 200 == 409
 E        +  where 200 = <Response [200 OK]>.status_code
 
 tests\test_hu01_roles.py:254: AssertionError
+_____ test_cierre_confirmado_incluye_estado_pago_pendiente_de_liberacion ______
+
+cierre_context = {'db': sessionmaker(class_='Session', autocommit=False, bind=Engine(sqlite://), autoflush=False, expire_on_commit=True), 'client': <starlette.testclient.TestClient object at 0x0000020A07445C10>}
+
+    def test_cierre_confirmado_incluye_estado_pago_pendiente_de_liberacion(cierre_context):
+    	escenario = _crear_escenario(cierre_context)
+    	assert _finalizar(cierre_context, escenario).status_code == 200
+    
+    	respuesta = _cerrar(cierre_context, escenario)
+    	cuerpo = _sobre(respuesta, 200, True)
+    
+    	assert cuerpo["datos"]["estadoServicio"] == "COMPLETADO"
+>   	assert cuerpo["datos"]["estadoPago"] == "PENDIENTE_LIBERACION"
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E    KeyError: 'estadoPago'
+
+tests\test_hu22_cierre_auxilio.py:350: KeyError
+__________ test_cierre_con_estado_no_cerrable_devuelve_422_segun_hu ___________
+
+cierre_context = {'db': sessionmaker(class_='Session', autocommit=False, bind=Engine(sqlite://), autoflush=False, expire_on_commit=True), 'client': <starlette.testclient.TestClient object at 0x0000020A08B83F50>}
+
+    def test_cierre_con_estado_no_cerrable_devuelve_422_segun_hu(cierre_context):
+    	escenario = _crear_escenario(cierre_context, estado="BUSCANDO_PROVEEDOR")
+    
+    	respuesta = _cerrar(cierre_context, escenario)
+    
+>   	_sobre(respuesta, 422, False)
+
+tests\test_hu22_cierre_auxilio.py:384: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+respuesta = <Response [409 Conflict]>, status = 422, exito = False
+
+    def _sobre(respuesta, status: int, exito: bool):
+>   	assert respuesta.status_code == status
+E    assert 409 == 422
+E     +  where 409 = <Response [409 Conflict]>.status_code
+
+tests\test_hu22_cierre_auxilio.py:162: AssertionError
 ============================== warnings summary ===============================
 venv\Lib\site-packages\starlette\formparsers.py:12
   C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
@@ -44,4 +83,6 @@ venv\Lib\site-packages\starlette\testclient.py:41
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ===========================
 FAILED tests/test_hu01_roles.py::test_no_elimina_rol_en_uso_por_usuario_activo_rn09
-1 failed, 252 passed, 2 warnings in 24.50s
+FAILED tests/test_hu22_cierre_auxilio.py::test_cierre_confirmado_incluye_estado_pago_pendiente_de_liberacion
+FAILED tests/test_hu22_cierre_auxilio.py::test_cierre_con_estado_no_cerrable_devuelve_422_segun_hu
+3 failed, 282 passed, 2 warnings in 25.06s

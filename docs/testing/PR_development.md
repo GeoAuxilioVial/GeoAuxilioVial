@@ -5,6 +5,8 @@
 - **Enlace para crear el PR:** https://github.com/GeoAuxilioVial/GeoAuxilioVial/compare/development...testing?expand=1
 
 > Copia el título y el cuerpo de abajo en el formulario del PR.
+>
+> **Actualización 2026-12-02:** este PR ya fue integrado como squash (`#70`). Las correcciones de DEF-03, DEF-04 y DEF-05 también están integradas en `development`. El seguimiento de HU-22 se encuentra al final de este documento.
 
 ## Título
 
@@ -126,3 +128,45 @@ Después de la ejecución inicial documentada en este PR, se creó la rama `fix/
 - DEF-03, DEF-04 y DEF-05: corregidos y validados en la rama de trabajo, pendientes de integración.
 
 **Nota:** los resultados y el checklist del PR original corresponden a la ejecución inicial de QA. Este seguimiento registra las correcciones posteriores sin modificar esa evidencia histórica.
+
+---
+
+## Actualización — QA HU-22 (2026-12-02)
+
+- **Rama de trabajo:** `qa/HU-22` (creada desde `development`).
+- **Alcance acumulado:** 15 HU.
+- **Suite completa:** **285 casos → 282 PASSED, 3 FAILED** (~25 s).
+- **HU-22:** **21 casos → 19 PASSED, 2 FAILED**.
+
+### Brechas y defectos de HU-22
+
+| ID | Severidad | Descripción |
+|----|-----------|-------------|
+| DEF-06 | Alta | La respuesta de cierre no incluye `estadoPago` y no se solicita a MOD-07 la liberación/captura; no se puede validar el fallo de pago ni el estado `PENDIENTE_LIBERACION`. |
+| DEF-07 | Alta | No se implementa el cierre automático por vencimiento del plazo de confirmación. |
+| DEF-08 | Media | Estado no cerrable: la HU espera 422 y la implementación responde 409 `TRANSICION_INVALIDA` (sin cambiar el estado). |
+
+### Estado de los defectos anteriores
+
+- DEF-03, DEF-04 y DEF-05: corregidos, integrados en `development` y revalidados por QA; HU-06 11/11 y HU-11 15/15.
+- DEF-01 y DEF-02: continúan pendientes.
+- HU-09 amplió su cobertura a **30/30** (22 en `test_perfil.py` + 8 de contrato).
+- El PR `#77` (HU-22) fue integrado; la rama `qa/HU-06-HU-11` se actualizó con `development` y el PR `#78` contiene la reverificación final.
+
+### Evidencias
+
+- `docs/testing/HU-22/reporte_ejecucion.md`
+- `docs/testing/evidencias/logs/HU-22.log`
+- `docs/testing/evidencias/logs/junit.xml`
+- `docs/testing/evidencias/logs/pytest_full.log`
+- `docs/testing/matriz_trazabilidad.csv` (285 filas)
+
+### Checklist HU-22
+
+- [x] Pruebas ejecutadas y evidencias adjuntas
+- [x] Matriz de trazabilidad regenerada
+- [x] Defectos documentados con severidad y recomendación
+- [x] Regresión de HU-20 (22/22 PASSED)
+- [ ] Implementar integración con MOD-07 (DEF-06)
+- [ ] Implementar cierre por plazo (DEF-07)
+- [ ] Confirmar contrato 422/409 para estado no cerrable (DEF-08)
