@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.routers import (
     asignacion_router,
+    solicitud_hu19_router,
     documentos_requeridos_router,
     health,
     parametros_auxilio,
@@ -87,6 +88,7 @@ registrar_manejadores(app)
 
 app.include_router(health.router)
 app.include_router(asignacion_router.router)
+app.include_router(solicitud_hu19_router.router)
 app.include_router(roles.router)
 app.include_router(parametros_auxilio.router)
 app.include_router(documentos_requeridos_router.router)
