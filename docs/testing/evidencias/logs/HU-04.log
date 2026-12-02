@@ -1,0 +1,35 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 15 items
+
+tests/test_hu04_parametros_auxilio.py::test_consultar_catalogos_requiere_autenticacion PASSED [  6%]
+tests/test_hu04_parametros_auxilio.py::test_inicializa_los_cinco_tipos_de_averia_del_alcance PASSED [ 13%]
+tests/test_hu04_parametros_auxilio.py::test_crear_tipo_averia_y_normalizar_codigo PASSED [ 20%]
+tests/test_hu04_parametros_auxilio.py::test_no_permite_codigo_duplicado PASSED [ 26%]
+tests/test_hu04_parametros_auxilio.py::test_solo_admin_puede_crear_actualizar_y_eliminar_tipo PASSED [ 33%]
+tests/test_hu04_parametros_auxilio.py::test_actualizar_tipo_existente_y_404 PASSED [ 40%]
+tests/test_hu04_parametros_auxilio.py::test_validacion_de_campos_y_json_mal_formado PASSED [ 46%]
+tests/test_hu04_parametros_auxilio.py::test_delete_falla_cerrado_si_mod05_no_puede_verificar_dependencias PASSED [ 53%]
+tests/test_hu04_parametros_auxilio.py::test_delete_devuelve_409_si_tipo_esta_en_uso PASSED [ 60%]
+tests/test_hu04_parametros_auxilio.py::test_delete_permite_tipo_si_mod05_confirma_que_no_esta_en_uso PASSED [ 66%]
+tests/test_hu04_parametros_auxilio.py::test_reglas_fijas_se_consultan_como_no_editables PASSED [ 73%]
+tests/test_hu04_parametros_auxilio.py::test_no_se_puede_modificar_invariante_del_dominio PASSED [ 80%]
+tests/test_hu04_parametros_auxilio.py::test_regla_configurable_se_actualiza_y_se_expone PASSED [ 86%]
+tests/test_hu04_parametros_auxilio.py::test_usuario_no_admin_no_actualiza_reglas PASSED [ 93%]
+tests/test_hu04_parametros_auxilio.py::test_regla_inexistente_devuelve_404 PASSED [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 15 passed, 2 warnings in 3.73s ========================

@@ -1,0 +1,48 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 28 items
+
+tests/test_proveedores.py::test_registro_proveedor_valido_y_agrega_rol PASSED [  3%]
+tests/test_proveedores.py::test_proveedor_ya_registrado_no_crea_segundo_perfil PASSED [  7%]
+tests/test_proveedores.py::test_tipo_proveedor_inexistente PASSED        [ 10%]
+tests/test_proveedores.py::test_zona_inexistente_o_inactiva_no_registra_proveedor[inexistente] PASSED [ 14%]
+tests/test_proveedores.py::test_zona_inexistente_o_inactiva_no_registra_proveedor[inactiva] PASSED [ 17%]
+tests/test_proveedores.py::test_registro_proveedor_sin_token PASSED      [ 21%]
+tests/test_proveedores.py::test_carga_valida_pendiente_revision PASSED   [ 25%]
+tests/test_proveedores.py::test_documento_vencido_no_se_registra PASSED  [ 28%]
+tests/test_proveedores.py::test_fecha_vencimiento_obligatoria_si_documento_la_exige PASSED [ 32%]
+tests/test_proveedores.py::test_tipo_documento_no_requerido PASSED       [ 35%]
+tests/test_proveedores.py::test_carga_sin_rol_proveedor_no_registra_documento PASSED [ 39%]
+tests/test_proveedores.py::test_archivo_inexistente_ajeno_o_invalido_se_rechaza[inexistente] PASSED [ 42%]
+tests/test_proveedores.py::test_archivo_inexistente_ajeno_o_invalido_se_rechaza[ajeno] PASSED [ 46%]
+tests/test_proveedores.py::test_archivo_inexistente_ajeno_o_invalido_se_rechaza[invalido] PASSED [ 50%]
+tests/test_proveedores.py::test_archivo_inexistente_ajeno_o_invalido_se_rechaza[formato-invalido] PASSED [ 53%]
+tests/test_proveedores.py::test_revision_por_revisor_persiste_auditoria PASSED [ 57%]
+tests/test_proveedores.py::test_rechazo_sin_motivo_no_cambia_estado PASSED [ 60%]
+tests/test_proveedores.py::test_decision_fuera_de_catalogo_no_cambia_estado PASSED [ 64%]
+tests/test_proveedores.py::test_documento_ya_revisado_no_admite_otra_decision PASSED [ 67%]
+tests/test_proveedores.py::test_sin_rol_revisor_no_modifica_documento PASSED [ 71%]
+tests/test_proveedores.py::test_habilitacion_incompleta_permanece_pendiente PASSED [ 75%]
+tests/test_proveedores.py::test_habilitacion_completa_al_aprobar_ultimo_documento PASSED [ 78%]
+tests/test_proveedores.py::test_aprobar_renovacion_reemplaza_documento_anterior PASSED [ 82%]
+tests/test_proveedores.py::test_documento_inexistente_devuelve_404 PASSED [ 85%]
+tests/test_proveedores.py::test_documento_de_otro_proveedor_devuelve_404_sin_modificarlo PASSED [ 89%]
+tests/test_proveedores.py::test_zona_con_proveedor_no_se_puede_eliminar PASSED [ 92%]
+tests/test_proveedores.py::test_migracion_hu17_agrega_solo_columnas_faltantes_y_es_idempotente PASSED [ 96%]
+tests/test_proveedores.py::test_migracion_hu17_falla_explicita_si_no_existe_tabla PASSED [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 28 passed, 2 warnings in 4.65s ========================

@@ -1,0 +1,49 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 29 items
+
+tests/test_zonas_cobertura.py::test_listar_zonas PASSED                  [  3%]
+tests/test_zonas_cobertura.py::test_listar_zonas_sin_datos PASSED        [  6%]
+tests/test_zonas_cobertura.py::test_filtrar_zonas_por_estado_activa PASSED [ 10%]
+tests/test_zonas_cobertura.py::test_consultar_una_zona PASSED            [ 13%]
+tests/test_zonas_cobertura.py::test_zona_inexistente_404_mensaje_exacto PASSED [ 17%]
+tests/test_zonas_cobertura.py::test_configuracion_valida_persiste_centro_y_radio PASSED [ 20%]
+tests/test_zonas_cobertura.py::test_radio_negativo_fuera_de_rango_no_crea_zona PASSED [ 24%]
+tests/test_zonas_cobertura.py::test_nombre_ausente_es_obligatorio PASSED [ 27%]
+tests/test_zonas_cobertura.py::test_latitud_centro_fuera_de_rango PASSED [ 31%]
+tests/test_zonas_cobertura.py::test_longitud_centro_fuera_de_rango PASSED [ 34%]
+tests/test_zonas_cobertura.py::test_longitud_centro_ausente_es_obligatoria PASSED [ 37%]
+tests/test_zonas_cobertura.py::test_nombre_duplicado_409_con_codigo PASSED [ 41%]
+tests/test_zonas_cobertura.py::test_actualizar_zona_reemplaza_los_cinco_campos PASSED [ 44%]
+tests/test_zonas_cobertura.py::test_actualizar_zona_exige_los_cinco_campos PASSED [ 48%]
+tests/test_zonas_cobertura.py::test_actualizar_zona_inexistente_404_mensaje_exacto PASSED [ 51%]
+tests/test_zonas_cobertura.py::test_actualizar_con_nombre_duplicado_409_con_codigo PASSED [ 55%]
+tests/test_zonas_cobertura.py::test_rol_no_administrador_no_crea_zona PASSED [ 58%]
+tests/test_zonas_cobertura.py::test_token_ausente_no_crea_zona PASSED    [ 62%]
+tests/test_zonas_cobertura.py::test_json_mal_formado_no_crea_zona PASSED [ 65%]
+tests/test_zonas_cobertura.py::test_eliminar_zona_sin_dependencias PASSED [ 68%]
+tests/test_zonas_cobertura.py::test_eliminar_zona_sin_rol_administrador_la_conserva PASSED [ 72%]
+tests/test_documentos_requeridos.py::test_get_grua_ok PASSED             [ 75%]
+tests/test_documentos_requeridos.py::test_get_tipo_fuera_de_catalogo PASSED [ 79%]
+tests/test_documentos_requeridos.py::test_get_sin_tipo PASSED            [ 82%]
+tests/test_documentos_requeridos.py::test_put_reemplaza_lista PASSED     [ 86%]
+tests/test_documentos_requeridos.py::test_put_lista_vacia PASSED         [ 89%]
+tests/test_documentos_requeridos.py::test_put_tipo_inexistente PASSED    [ 93%]
+tests/test_documentos_requeridos.py::test_put_sin_token PASSED           [ 96%]
+tests/test_documentos_requeridos.py::test_put_rol_no_admin PASSED        [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 29 passed, 2 warnings in 4.07s ========================

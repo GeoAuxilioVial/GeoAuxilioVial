@@ -1,0 +1,32 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+tests/test_disponibilidad_proveedor.py::test_activacion_valida_persiste_estado_y_fecha PASSED [  8%]
+tests/test_disponibilidad_proveedor.py::test_desactivacion_valida PASSED [ 16%]
+tests/test_disponibilidad_proveedor.py::test_desactivacion_permitida_para_proveedor_suspendido PASSED [ 25%]
+tests/test_disponibilidad_proveedor.py::test_no_puede_activarse_sin_habilitacion[SUSPENDIDO] PASSED [ 33%]
+tests/test_disponibilidad_proveedor.py::test_no_puede_activarse_sin_habilitacion[PENDIENTE] PASSED [ 41%]
+tests/test_disponibilidad_proveedor.py::test_estado_fuera_de_catalogo_se_rechaza_sin_cambios PASSED [ 50%]
+tests/test_disponibilidad_proveedor.py::test_campo_estado_ausente_se_rechaza_sin_cambios PASSED [ 58%]
+tests/test_disponibilidad_proveedor.py::test_usuario_no_proveedor_no_modifica_disponibilidad PASSED [ 66%]
+tests/test_disponibilidad_proveedor.py::test_token_ausente_no_modifica_disponibilidad PASSED [ 75%]
+tests/test_disponibilidad_proveedor.py::test_error_de_persistencia_no_confirma_cambio PASSED [ 83%]
+tests/test_disponibilidad_proveedor.py::test_migracion_hu15_agrega_columna_idempotente_y_conserva_datos PASSED [ 91%]
+tests/test_disponibilidad_proveedor.py::test_migracion_hu15_falla_si_no_existe_tabla_proveedores PASSED [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 12 passed, 2 warnings in 4.14s ========================

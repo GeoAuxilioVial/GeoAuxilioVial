@@ -1,0 +1,32 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+tests/test_hu02_tipos_vehiculo.py::test_consultar_requiere_autenticacion PASSED [  8%]
+tests/test_hu02_tipos_vehiculo.py::test_crear_y_listar_tipo_vehiculo PASSED [ 16%]
+tests/test_hu02_tipos_vehiculo.py::test_normaliza_codigo_y_categoria PASSED [ 25%]
+tests/test_hu02_tipos_vehiculo.py::test_codigo_duplicado_no_distingue_mayusculas PASSED [ 33%]
+tests/test_hu02_tipos_vehiculo.py::test_solo_admin_puede_crear_actualizar_y_eliminar PASSED [ 41%]
+tests/test_hu02_tipos_vehiculo.py::test_validacion_de_campos_422 PASSED  [ 50%]
+tests/test_hu02_tipos_vehiculo.py::test_json_mal_formado_400 PASSED      [ 58%]
+tests/test_hu02_tipos_vehiculo.py::test_actualizar_tipo_existente_y_404 PASSED [ 66%]
+tests/test_hu02_tipos_vehiculo.py::test_filtro_por_estado_activo PASSED  [ 75%]
+tests/test_hu02_tipos_vehiculo.py::test_no_elimina_si_no_puede_verificar_integracion_mod02 PASSED [ 83%]
+tests/test_hu02_tipos_vehiculo.py::test_elimina_si_mod02_confirma_que_no_esta_en_uso PASSED [ 91%]
+tests/test_hu02_tipos_vehiculo.py::test_no_elimina_si_mod02_confirma_que_esta_en_uso PASSED [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 12 passed, 2 warnings in 2.73s ========================

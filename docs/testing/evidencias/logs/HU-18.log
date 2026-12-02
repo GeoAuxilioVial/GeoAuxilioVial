@@ -1,0 +1,40 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 20 items
+
+tests/test_proveedores_cercanos.py::test_candidatos_disponibles_ordenados_y_con_datos_minimos[CLIENTE] PASSED [  5%]
+tests/test_proveedores_cercanos.py::test_candidatos_disponibles_ordenados_y_con_datos_minimos[ADMINISTRADOR] PASSED [ 10%]
+tests/test_proveedores_cercanos.py::test_busqueda_sin_candidatos_devuelve_lista_vacia PASSED [ 15%]
+tests/test_proveedores_cercanos.py::test_coordenadas_fuera_de_rango_no_buscan[params0-latitud] PASSED [ 20%]
+tests/test_proveedores_cercanos.py::test_coordenadas_fuera_de_rango_no_buscan[params1-longitud] PASSED [ 25%]
+tests/test_proveedores_cercanos.py::test_radio_invalido_no_busca[0] PASSED [ 30%]
+tests/test_proveedores_cercanos.py::test_radio_invalido_no_busca[51.0] PASSED [ 35%]
+tests/test_proveedores_cercanos.py::test_tipo_servicio_fuera_de_catalogo_no_busca PASSED [ 40%]
+tests/test_proveedores_cercanos.py::test_parametro_obligatorio_ausente PASSED [ 45%]
+tests/test_proveedores_cercanos.py::test_proveedor_fuera_de_cobertura_no_aparece PASSED [ 50%]
+tests/test_proveedores_cercanos.py::test_proveedor_fuera_del_radio_consultado_no_aparece PASSED [ 55%]
+tests/test_proveedores_cercanos.py::test_busqueda_usa_centro_radio_y_estado_actual_de_zona_hu03 PASSED [ 60%]
+tests/test_proveedores_cercanos.py::test_zona_inactiva_no_aporta_cobertura PASSED [ 65%]
+tests/test_proveedores_cercanos.py::test_proveedor_de_otro_tipo_no_aparece PASSED [ 70%]
+tests/test_proveedores_cercanos.py::test_ubicacion_desactualizada_no_aparece PASSED [ 75%]
+tests/test_proveedores_cercanos.py::test_proveedor_no_disponible_no_aparece_hu15 PASSED [ 80%]
+tests/test_proveedores_cercanos.py::test_proveedor_suspendido_por_documentos_vencidos_no_aparece_hu16 PASSED [ 85%]
+tests/test_proveedores_cercanos.py::test_proveedor_sin_calificaciones_devuelve_null PASSED [ 90%]
+tests/test_proveedores_cercanos.py::test_rol_revisor_no_ejecuta_busqueda PASSED [ 95%]
+tests/test_proveedores_cercanos.py::test_token_ausente_no_ejecuta_busqueda PASSED [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 20 passed, 2 warnings in 3.67s ========================

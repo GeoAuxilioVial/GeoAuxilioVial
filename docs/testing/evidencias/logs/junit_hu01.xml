@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="16" time="3.576" timestamp="2026-12-01T18:52:50.209725-05:00" hostname="DESKTOP-VKHEFCK"><testcase classname="tests.test_hu01_roles" name="test_listar_roles_requiere_autenticacion" time="0.035" /><testcase classname="tests.test_hu01_roles" name="test_listar_roles_con_autenticacion" time="0.028" /><testcase classname="tests.test_hu01_roles" name="test_admin_crea_rol_valido_y_persiste" time="0.029" /><testcase classname="tests.test_hu01_roles" name="test_codigo_duplicado_devuelve_409" time="0.031" /><testcase classname="tests.test_hu01_roles" name="test_campos_invalidos_devuelve_422" time="0.027" /><testcase classname="tests.test_hu01_roles" name="test_json_mal_formado_devuelve_400" time="0.017" /><testcase classname="tests.test_hu01_roles" name="test_no_admin_no_puede_crear_rol" time="0.030" /><testcase classname="tests.test_hu01_roles" name="test_admin_actualiza_rol_valido" time="0.061" /><testcase classname="tests.test_hu01_roles" name="test_actualizar_rol_inexistente_devuelve_404" time="0.034" /><testcase classname="tests.test_hu01_roles" name="test_actualizar_a_codigo_duplicado_devuelve_409" time="0.063" /><testcase classname="tests.test_hu01_roles" name="test_no_admin_no_actualiza_ni_elimina" time="0.049" /><testcase classname="tests.test_hu01_roles" name="test_eliminar_rol_sin_uso" time="0.044" /><testcase classname="tests.test_hu01_roles" name="test_eliminar_rol_inexistente_devuelve_404" time="0.026" /><testcase classname="tests.test_hu01_roles" name="test_sobre_json_contrato" time="0.023" /><testcase classname="tests.test_hu01_roles" name="test_no_elimina_rol_en_uso_por_usuario_activo_rn09" time="0.028"><failure message="AssertionError: RN-09: un rol en uso por usuarios activos no debe eliminarse. Se obtuvo 200. Revisar contar_usuarios_activos (stub devuelve 0).&#10;assert 200 == 409&#10; +  where 200 = &lt;Response [200 OK]&gt;.status_code">contexto = (&lt;starlette.testclient.TestClient object at 0x00000250A5D9D9D0&gt;, sessionmaker(class_='Session', autocommit=False, bind=Engine(sqlite://), autoflush=False, expire_on_commit=True))
+
+    def test_no_elimina_rol_en_uso_por_usuario_activo_rn09(contexto):
+        client, Sesion = contexto
+        with Sesion() as db:
+            rol = db.query(Rol).filter(Rol.codigo == "CLIENTE").one()
+            rol_id = rol.rol_id
+            db.add(
+                Usuario(
+                    nombre="Cliente activo",
+                    correo="cliente.activo.hu01@example.com",
+                    password_hash="hash-prueba",
+                    roles="CLIENTE",
+                )
+            )
+            db.commit()
+    
+        r = client.delete(f"{ROLES}/{rol_id}", headers=_headers("ADMINISTRADOR"))
+&gt;       assert r.status_code == 409, (
+            "RN-09: un rol en uso por usuarios activos no debe eliminarse. "
+            f"Se obtuvo {r.status_code}. Revisar contar_usuarios_activos (stub devuelve 0)."
+        )
+E       AssertionError: RN-09: un rol en uso por usuarios activos no debe eliminarse. Se obtuvo 200. Revisar contar_usuarios_activos (stub devuelve 0).
+E       assert 200 == 409
+E        +  where 200 = &lt;Response [200 OK]&gt;.status_code
+
+tests\test_hu01_roles.py:254: AssertionError</failure></testcase><testcase classname="tests.test_smoke_sqlite_archivo" name="test_smoke_sqlite_archivo_roles" time="0.106" /></testsuite></testsuites>
