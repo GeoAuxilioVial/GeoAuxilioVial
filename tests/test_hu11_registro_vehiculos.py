@@ -1,12 +1,12 @@
-﻿
+
 import jwt
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import sessionmaker
 from sqlalchemy.pool import StaticPool
 
-from app.api.routers.vehiculos import router as vehiculos_router
 from app.core.config import settings
 from app.core.database import Base, get_db
 from app.domain.usuario_domain import Usuario
@@ -18,8 +18,6 @@ from main import app
 
 URL = "/api/v1/vehiculos"
 
-# Registrar el router para las pruebas sin modificar main.py.
-app.include_router(vehiculos_router)
 
 
 @pytest.fixture()
@@ -104,7 +102,7 @@ def contexto():
             app,
             raise_server_exceptions=False,
         ) as client:
-            yield {"client": client, **datos}
+            yield {"client": client, "sesion": SesionPruebas, **datos}
 
     finally:
         app.dependency_overrides.clear()
@@ -240,6 +238,36 @@ def test_actualiza_vehiculo_del_propietario(contexto):
     assert respuesta.json()["datos"]["kilometraje"] == 50000
 
 
+
+def test_actualizar_vehiculo_sin_kilometraje_conserva_valor(contexto):
+    cliente = contexto["client"]
+    headers = autorizacion(contexto["token"])
+
+    creado = cliente.post(
+        URL,
+        json=body(contexto["tipo_id"], kilometraje=45000),
+        headers=headers,
+    )
+
+    assert creado.status_code == 201
+    vehiculo_id = creado.json()["datos"]["vehiculoId"]
+
+    datos_actualizacion = body(
+        contexto["tipo_id"],
+        marca="Renault",
+        modelo="Logan actualizado",
+    )
+    datos_actualizacion.pop("kilometraje")
+
+    respuesta = cliente.put(
+        f"{URL}/{vehiculo_id}",
+        json=datos_actualizacion,
+        headers=headers,
+    )
+
+    assert respuesta.status_code == 200
+    assert respuesta.json()["datos"]["kilometraje"] == 45000
+
 def test_no_actualiza_vehiculo_de_otro_propietario(contexto):
     cliente = contexto["client"]
 
@@ -288,3 +316,65 @@ def test_rechaza_anio_futuro_fuera_del_rango(contexto):
     )
 
     assert respuesta.status_code == 422
+
+def test_main_registra_routers_hu06_y_hu11_en_openapi():
+    rutas = app.openapi()["paths"]
+
+    esperadas = {
+        "/api/v1/parametros/tarifario",
+        "/api/v1/parametros/metodos-pago",
+        "/api/v1/parametros/metodos-pago/{metodoPagoId}",
+        "/api/v1/vehiculos",
+        "/api/v1/vehiculos/{vehiculoId}",
+    }
+
+    assert esperadas.issubset(rutas.keys())
+
+
+def test_indice_placa_activa_sqlite_permite_reutilizar_placa_inactiva(contexto):
+    SesionPruebas = contexto["sesion"]
+    with SesionPruebas() as db:
+        # Crear el primer vehículo activo.
+        primero = Vehiculo(
+            placa="ABC123",
+            marca="Renault",
+            modelo="Logan",
+            anio=2021,
+            kilometraje=45000,
+            tipo_vehiculo_id=contexto["tipo_id"],
+            propietario_id=1,
+            activo=True,
+        )
+        db.add(primero)
+        db.commit()
+        # Desactivar el primer vehículo.
+        primero.activo = False
+        db.commit()
+        # La misma placa puede registrarse en otro vehículo activo.
+        segundo = Vehiculo(
+            placa="ABC123",
+            marca="Chevrolet",
+            modelo="Onix",
+            anio=2022,
+            kilometraje=20000,
+            tipo_vehiculo_id=contexto["tipo_id"],
+            propietario_id=1,
+            activo=True,
+        )
+        db.add(segundo)
+        db.commit()
+        # Un tercer vehículo activo con esa placa debe ser rechazado.
+        tercero = Vehiculo(
+            placa="ABC123",
+            marca="Mazda",
+            modelo="3",
+            anio=2023,
+            kilometraje=10000,
+            tipo_vehiculo_id=contexto["tipo_id"],
+            propietario_id=1,
+            activo=True,
+        )
+        db.add(tercero)
+        with pytest.raises(IntegrityError):
+            db.commit()
+        db.rollback()

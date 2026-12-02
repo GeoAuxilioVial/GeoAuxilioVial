@@ -1,7 +1,7 @@
 ﻿from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
-from app.api.schemas.vehiculo import VehiculoEntrada, vehiculo_a_dict
+from app.api.schemas.vehiculo import VehiculoActualizacion, VehiculoEntrada, vehiculo_a_dict
 from app.core.database import get_db
 from app.core.errors import sobre
 from app.core.security import requiere_autenticacion
@@ -32,7 +32,7 @@ def registrar_vehiculo(
 @router.put("/{vehiculoId}")
 def actualizar_vehiculo(
     vehiculoId: str,
-    datos: VehiculoEntrada,
+    datos: VehiculoActualizacion,
     payload: dict = Depends(requiere_autenticacion),
     db: Session = Depends(get_db),
 ):
