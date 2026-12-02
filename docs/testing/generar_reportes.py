@@ -46,7 +46,8 @@ INFO: dict[str, dict] = {
         "archivos": ["tests/test_hu06_tarifario_metodos_pago.py"],
         "comando": r"venv\Scripts\python.exe -m pytest tests\test_hu06_tarifario_metodos_pago.py -v",
         "observaciones": [
-            "El router `tarifario_router` NO está registrado en `main.py`: el test lo incluye manualmente, por lo que la suite pasa pero los endpoints no se exponen en la app real (ver **DEF-03**).",
+            "11/11 casos PASSED.",
+            "El router `tarifario_router` está registrado en `main.py` y su exposición se valida en OpenAPI (DEF-03 corregido, integrado y revalidado).",
             "La implementación no expone eliminación de tarifario ni de métodos de pago; la regla de no-eliminación en uso no aplica al contrato actual.",
         ],
     },
@@ -82,9 +83,10 @@ INFO: dict[str, dict] = {
         "archivos": ["tests/test_hu11_registro_vehiculos.py"],
         "comando": r"venv\Scripts\python.exe -m pytest tests\test_hu11_registro_vehiculos.py -v",
         "observaciones": [
-            "El router `vehiculos.router` NO está registrado en `main.py`: el test lo incluye manualmente, por lo que la suite pasa pero los endpoints no se exponen en la app real (ver **DEF-03**).",
-            "`PUT` sin el campo `kilometraje` lo sobrescribe a 0 por el default del esquema (**DEF-04**).",
-            "La unicidad de placa activa usa un índice parcial específico de SQLite (`sqlite_where`), no validado en el motor objetivo (**DEF-05**).",
+            "15/15 casos PASSED.",
+            "El router `vehiculos.router` está registrado en `main.py` y su exposición se valida en OpenAPI (DEF-03 corregido, integrado y revalidado).",
+            "`PUT` sin `kilometraje` conserva el valor anterior (DEF-04 corregido, integrado y revalidado); hay prueba de regresión.",
+            "La unicidad de placa activa usa un índice parcial SQLite (`sqlite_where`) y fue validada para el motor del proyecto (DEF-05).",
         ],
     },
     "HU-14": {
@@ -160,7 +162,7 @@ def escribir_reporte(hu: str, info: dict, casos: list[tuple[str, str]]) -> None:
     lineas = [
         f"# Reporte de ejecución {hu} — {info['titulo']}",
         "",
-        "- **Fecha:** 2026-12-01",
+        "- **Fecha:** 2026-12-02",
         "- **Responsable:** Gestión de Integración y Testing",
         "- **Entorno:** Python 3.12.10 (`venv`), pytest 9.2.0, SQLite (memoria + archivo para smoke)",
         f"- **Objetivo:** {info['objetivo']}",

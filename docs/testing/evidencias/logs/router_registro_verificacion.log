@@ -1,0 +1,8 @@
+﻿Rutas tarifario:
+  /api/v1/parametros/tarifario
+  /api/v1/parametros/tarifario
+Rutas vehiculos:
+  /api/v1/vehiculos
+  /api/v1/vehiculos/{vehiculoId}
+OpenAPI tarifario: ['/api/v1/parametros/tarifario']
+OpenAPI vehiculos: ['/api/v1/vehiculos', '/api/v1/vehiculos/{vehiculoId}']

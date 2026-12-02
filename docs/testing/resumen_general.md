@@ -78,4 +78,20 @@ Se realizaron correcciones posteriores a la ejecución inicial:
 - DEF-05: se validó en SQLite el índice parcial de placa activa, incluyendo la reutilización de placas de vehículos inactivos.
 - HU-06 y HU-11: las pruebas posteriores de regresión finalizaron con 25/25 pruebas aprobadas; HU-11 cuenta con 15/15 pruebas aprobadas.
 
-Las correcciones están en `fix/qa-hu06-hu11` y siguen pendientes de integración en `development`. DEF-01 y DEF-02 continúan pendientes.
+Las correcciones están integradas en `development` y fueron revalidadas por QA. DEF-01 y DEF-02 continúan pendientes.
+
+## Reverificación de correcciones HU-06/HU-11 — 2026-12-02
+
+- **Base:** `origin/development` en `ceb3256` (incluye el squash `#71`).
+- **Rama:** `qa/HU-06-HU-11`.
+- **HU-06:** **11/11 PASSED**.
+- **HU-11:** **15/15 PASSED**.
+- **Ejecución conjunta:** **26/26 PASSED**.
+- **Suite completa sobre esta base:** **264 casos → 263 PASSED, 1 FAILED** (solo DEF-02).
+- **DEF-03:** rutas de tarifario y vehículos expuestas en OpenAPI.
+- **DEF-04:** kilometraje 45000 conservado cuando se omite en el `PUT`.
+- **DEF-05:** placa inactiva reutilizable y placa activa duplicada rechazada con 409.
+
+**Evidencias:** `reverificacion_HU-06_HU-11.log`, `reverificacion_defectos_HU-06_HU-11.log`, `router_registro_verificacion.log`, `reverificacion_full_HU-06_HU-11.log`, `HU-06.log` y `HU-11.log`.
+
+> Esta rama se basa en `development` antes de integrar el PR de HU-22. Después de esa integración se debe rebasar y regenerar la matriz para reflejar los 285 casos del alcance acumulado.

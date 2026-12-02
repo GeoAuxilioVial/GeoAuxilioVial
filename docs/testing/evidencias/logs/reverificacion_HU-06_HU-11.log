@@ -1,0 +1,46 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 26 items
+
+tests/test_hu06_tarifario_metodos_pago.py::test_consultar_tarifario_con_autenticacion PASSED [  3%]
+tests/test_hu06_tarifario_metodos_pago.py::test_consultar_tarifario_sin_token PASSED [  7%]
+tests/test_hu06_tarifario_metodos_pago.py::test_actualizar_tarifario_como_administrador PASSED [ 11%]
+tests/test_hu06_tarifario_metodos_pago.py::test_actualizar_tarifario_sin_permiso_admin PASSED [ 15%]
+tests/test_hu06_tarifario_metodos_pago.py::test_tarifario_rechaza_importes_negativos PASSED [ 19%]
+tests/test_hu06_tarifario_metodos_pago.py::test_tarifario_rechaza_recargos_duplicados PASSED [ 23%]
+tests/test_hu06_tarifario_metodos_pago.py::test_tarifario_no_acepta_datos_de_tarjeta PASSED [ 26%]
+tests/test_hu06_tarifario_metodos_pago.py::test_listar_metodos_pago PASSED [ 30%]
+tests/test_hu06_tarifario_metodos_pago.py::test_actualizar_metodo_pago PASSED [ 34%]
+tests/test_hu06_tarifario_metodos_pago.py::test_actualizar_metodo_pago_inexistente PASSED [ 38%]
+tests/test_hu06_tarifario_metodos_pago.py::test_actualizar_metodo_pago_sin_permiso_admin PASSED [ 42%]
+tests/test_hu11_registro_vehiculos.py::test_registrar_vehiculo_valido PASSED [ 46%]
+tests/test_hu11_registro_vehiculos.py::test_normaliza_placa_antes_de_guardar PASSED [ 50%]
+tests/test_hu11_registro_vehiculos.py::test_no_registra_placa_duplicada PASSED [ 53%]
+tests/test_hu11_registro_vehiculos.py::test_rechaza_placa_con_formato_invalido PASSED [ 57%]
+tests/test_hu11_registro_vehiculos.py::test_rechaza_propietario_enviado_en_body PASSED [ 61%]
+tests/test_hu11_registro_vehiculos.py::test_requiere_autenticacion PASSED [ 65%]
+tests/test_hu11_registro_vehiculos.py::test_rechaza_tipo_de_vehiculo_inexistente PASSED [ 69%]
+tests/test_hu11_registro_vehiculos.py::test_actualiza_vehiculo_del_propietario PASSED [ 73%]
+tests/test_hu11_registro_vehiculos.py::test_actualizar_vehiculo_sin_kilometraje_conserva_valor PASSED [ 76%]
+tests/test_hu11_registro_vehiculos.py::test_no_actualiza_vehiculo_de_otro_propietario PASSED [ 80%]
+tests/test_hu11_registro_vehiculos.py::test_actualizar_vehiculo_inexistente_devuelve_404 PASSED [ 84%]
+tests/test_hu11_registro_vehiculos.py::test_rechaza_kilometraje_negativo PASSED [ 88%]
+tests/test_hu11_registro_vehiculos.py::test_rechaza_anio_futuro_fuera_del_rango PASSED [ 92%]
+tests/test_hu11_registro_vehiculos.py::test_main_registra_routers_hu06_y_hu11_en_openapi PASSED [ 96%]
+tests/test_hu11_registro_vehiculos.py::test_indice_placa_activa_sqlite_permite_reutilizar_placa_inactiva PASSED [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 26 passed, 2 warnings in 2.85s ========================
