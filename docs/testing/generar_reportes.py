@@ -63,6 +63,19 @@ INFO: dict[str, dict] = {
             "El límite de intentos es en memoria por proceso; no persiste entre reinicios ni se comparte entre instancias.",
         ],
     },
+    "HU-09": {
+        "titulo": "Gestión de perfiles de usuario",
+        "objetivo": "Validar consulta y actualización del perfil autenticado: identidad desde el JWT, campos permitidos y editables, persistencia, rechazo de campos no editables o desconocidos, validaciones, errores 400/401/422 y sobre JSON con `fechaHora`.",
+        "archivos": ["tests/test_perfil.py", "tests/test_hu09_perfil_contract.py"],
+        "comando": r"venv\Scripts\python.exe -m pytest tests\test_perfil.py tests\test_hu09_perfil_contract.py -v",
+        "observaciones": [
+            "22/22 casos PASSED (14 funcionales existentes + 8 de contrato).",
+            "Se verifican el sobre JSON y `fechaHora` con zona -05:00 en GET/PUT exitosos y en 400/401/422.",
+            "Se valida aislamiento por identidad: GET y PUT solo operan sobre el usuario del token; el PUT de otra identidad no modifica el perfil ajeno.",
+            "El caso 500 no se automatizó porque `APP_DEBUG=true` hace que Starlette devuelva la traza en lugar del sobre; el manejador controlado existe en `app/core/errors.py` (confirmar `debug=false` en despliegue).",
+            "Un token firmado con `sub` de usuario inexistente devuelve 404 controlado (sin datos); la historia no define un código específico para ese caso.",
+        ],
+    },
     "HU-11": {
         "titulo": "Registro de vehículos",
         "objetivo": "Validar el registro, consulta y actualización de vehículos (placa, tipo, propietario), unicidad de placa activa y validaciones de datos.",

@@ -1,6 +1,6 @@
 # Paquete de pruebas — GeoAuxilioVial
 
-Documentación y evidencias de la ejecución de pruebas de las HU-01, 02, 03, 04, 06, 08, 11, 14, 15, 16, 17, 18 y 20.
+Documentación y evidencias de la ejecución de pruebas de las HU-01, 02, 03, 04, 06, 08, 09, 11, 14, 15, 16, 17, 18 y 20.
 
 ## Contenido
 
@@ -8,7 +8,7 @@ Documentación y evidencias de la ejecución de pruebas de las HU-01, 02, 03, 04
 |------|-------------|
 | `resumen_general.md` | Consolidado de resultados por HU y suite completa |
 | `defectos.md` | Defectos detectados (DEF-01 a DEF-05) con evidencia y recomendaciones |
-| `matriz_trazabilidad.csv` | HU, archivo, test y resultado de cada caso (231 filas) |
+| `matriz_trazabilidad.csv` | HU, archivo, test y resultado de cada caso (253 filas) |
 | `HU-XX/reporte_ejecucion.md` | Reporte por HU: objetivo, comando, tabla de casos y observaciones |
 | `evidencias/logs/HU-XX.log` | Salida `pytest -v` por HU |
 | `evidencias/logs/junit.xml` | Resultado JUnit de la suite completa |

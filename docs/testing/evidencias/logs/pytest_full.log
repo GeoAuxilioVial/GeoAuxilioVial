@@ -1,11 +1,11 @@
-﻿........................................................F............... [ 29%]
-........................................................................ [ 58%]
-........................................................................ [ 88%]
-.............................                                            [100%]
+﻿........................................................F............... [ 28%]
+........................................................................ [ 56%]
+........................................................................ [ 85%]
+.....................................                                    [100%]
 ================================== FAILURES ===================================
 _____________ test_no_elimina_rol_en_uso_por_usuario_activo_rn09 ______________
 
-contexto = (<starlette.testclient.TestClient object at 0x000001B8E60DF5C0>, sessionmaker(class_='Session', autocommit=False, bind=Engine(sqlite://), autoflush=False, expire_on_commit=True))
+contexto = (<starlette.testclient.TestClient object at 0x000001F0986AB800>, sessionmaker(class_='Session', autocommit=False, bind=Engine(sqlite://), autoflush=False, expire_on_commit=True))
 
     def test_no_elimina_rol_en_uso_por_usuario_activo_rn09(contexto):
         client, Sesion = contexto
@@ -44,4 +44,4 @@ venv\Lib\site-packages\starlette\testclient.py:41
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =========================== short test summary info ===========================
 FAILED tests/test_hu01_roles.py::test_no_elimina_rol_en_uso_por_usuario_activo_rn09
-1 failed, 244 passed, 2 warnings in 20.83s
+1 failed, 252 passed, 2 warnings in 24.50s

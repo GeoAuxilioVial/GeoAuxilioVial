@@ -2,7 +2,7 @@
 
 - **Fecha:** 2026-12-01
 - **Responsable:** Gestión de Integración y Testing
-- **Alcance:** HU-01, HU-02, HU-03, HU-04, HU-06, HU-08, HU-11, HU-14, HU-15, HU-16, HU-17, HU-18, HU-20
+- **Alcance:** HU-01, HU-02, HU-03, HU-04, HU-06, HU-08, HU-09, HU-11, HU-14, HU-15, HU-16, HU-17, HU-18, HU-20
 - **Nota:** conforme a lo acordado, los defectos se documentan y reportan a los programadores; **no se modificó código de producción**.
 
 ## Resumen
@@ -131,6 +131,11 @@
 - **O-02:** la respuesta `429` no incluye el encabezado `Retry-After`; se recomienda para clientes.
 - **O-03:** las respuestas `409` y `429` incluyen `datos.codigo`; el ejemplo de referencia mostraba `datos: null` (diferencia menor).
 - **O-04:** el límite de intentos es en memoria por proceso; no persiste entre reinicios ni se comparte entre instancias.
+
+## Observaciones no bloqueantes — HU-09 (no son defectos)
+
+- **O-05:** con `APP_DEBUG=true` (valor actual) Starlette devuelve la traza en errores `500` en lugar del sobre controlado; confirmar `debug=false` en despliegue.
+- **O-06:** un token firmado con `sub` de usuario inexistente devuelve `404` controlado (sin datos); la historia no exige un código específico para ese caso.
 
 ## Riesgos y limitaciones (no defectos)
 

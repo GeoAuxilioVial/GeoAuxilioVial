@@ -12,6 +12,7 @@
 | HU-01 | **To-Do** | Falla RN-09 (DEF-02) |
 | HU-06 | **To-Do** | DEF-03: router no registrado en `main.py` |
 | HU-08 | **Done** | 25/25 PASSED; solo observaciones no bloqueantes |
+| HU-09 | **Done** | 22/22 PASSED; solo observaciones no bloqueantes |
 | HU-11 | **To-Do** | DEF-03 + DEF-04 + DEF-05 |
 | Entorno / CI (si existe) | **To-Do** | DEF-01: `.venv` Python 3.14 no colecta la suite |
 
@@ -76,6 +77,19 @@ Cubre: registro/login válidos, 401 con mensaje idéntico para cuenta inexistent
 Observaciones no bloqueantes: el bloqueo por intentos se activa en el 5.º intento (confirmar política), 429 sin `Retry-After` y el límite es en memoria por proceso.
 
 Evidencia: `docs/testing/HU-08/reporte_ejecucion.md` y `docs/testing/evidencias/logs/HU-08.log`.
+Sin defectos bloqueantes. Pasa a Done.
+```
+
+## HU-09 — Gestión de perfiles de usuario
+
+```markdown
+Resultado QA: 22/22 PASSED (14 funcionales existentes en `test_perfil.py` + 8 de contrato en `test_hu09_perfil_contract.py`).
+
+Cubre: GET/PUT solo sobre el usuario del token, campos permitidos y editables (`nombre`, `telefono`), persistencia y respuesta completa, 401 para token ausente/inválido/vencido, 422 para `roles`/`correo` no editables, campos desconocidos y obligatorios ausentes, 400 para JSON mal formado, rechazo sin cambios parciales y sobre JSON con `fechaHora` -05:00.
+
+Observaciones no bloqueantes: el 500 no se automatizó porque `APP_DEBUG=true` devuelve traza en lugar del sobre (confirmar `debug=false` en despliegue); un token firmado con identidad inexistente devuelve 404 controlado.
+
+Evidencia: `docs/testing/HU-09/reporte_ejecucion.md` y `docs/testing/evidencias/logs/HU-09.log`.
 Sin defectos bloqueantes. Pasa a Done.
 ```
 
