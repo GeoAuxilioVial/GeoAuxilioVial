@@ -1,0 +1,31 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 11 items
+
+tests/test_hu06_tarifario_metodos_pago.py::test_consultar_tarifario_con_autenticacion PASSED [  9%]
+tests/test_hu06_tarifario_metodos_pago.py::test_consultar_tarifario_sin_token PASSED [ 18%]
+tests/test_hu06_tarifario_metodos_pago.py::test_actualizar_tarifario_como_administrador PASSED [ 27%]
+tests/test_hu06_tarifario_metodos_pago.py::test_actualizar_tarifario_sin_permiso_admin PASSED [ 36%]
+tests/test_hu06_tarifario_metodos_pago.py::test_tarifario_rechaza_importes_negativos PASSED [ 45%]
+tests/test_hu06_tarifario_metodos_pago.py::test_tarifario_rechaza_recargos_duplicados PASSED [ 54%]
+tests/test_hu06_tarifario_metodos_pago.py::test_tarifario_no_acepta_datos_de_tarjeta PASSED [ 63%]
+tests/test_hu06_tarifario_metodos_pago.py::test_listar_metodos_pago PASSED [ 72%]
+tests/test_hu06_tarifario_metodos_pago.py::test_actualizar_metodo_pago PASSED [ 81%]
+tests/test_hu06_tarifario_metodos_pago.py::test_actualizar_metodo_pago_inexistente PASSED [ 90%]
+tests/test_hu06_tarifario_metodos_pago.py::test_actualizar_metodo_pago_sin_permiso_admin PASSED [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 11 passed, 2 warnings in 4.13s ========================

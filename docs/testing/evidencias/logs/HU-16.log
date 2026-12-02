@@ -1,0 +1,36 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 16 items
+
+tests/test_vigencia_documentos.py::test_consulta_documentos_devuelve_todos_los_documentos_del_proveedor PASSED [  6%]
+tests/test_vigencia_documentos.py::test_renovacion_valida_conserva_documento_anterior PASSED [ 12%]
+tests/test_vigencia_documentos.py::test_fecha_vencida_rechaza_renovacion_sin_registro PASSED [ 18%]
+tests/test_vigencia_documentos.py::test_renovacion_de_documento_ajeno_devuelve_404_sin_cambios PASSED [ 25%]
+tests/test_vigencia_documentos.py::test_consulta_documentos_sin_autenticacion PASSED [ 31%]
+tests/test_vigencia_documentos.py::test_consulta_documentos_sin_rol_proveedor PASSED [ 37%]
+tests/test_vigencia_documentos.py::test_proveedor_con_documento_vencido_consulta_estado_y_motivo PASSED [ 43%]
+tests/test_vigencia_documentos.py::test_proceso_vencimiento_suspende_y_marca_no_disponible PASSED [ 50%]
+tests/test_vigencia_documentos.py::test_proceso_vencimiento_es_idempotente_y_no_duplica_auditoria PASSED [ 56%]
+tests/test_vigencia_documentos.py::test_renovacion_aprobada_reemplaza_anterior_y_no_reactiva_proveedor PASSED [ 62%]
+tests/test_vigencia_documentos.py::test_historial_incluye_documentos_reemplazados PASSED [ 68%]
+tests/test_vigencia_documentos.py::test_backoffice_consulta_documentos_para_roles_autorizados[REVISOR] PASSED [ 75%]
+tests/test_vigencia_documentos.py::test_backoffice_consulta_documentos_para_roles_autorizados[ADMINISTRADOR] PASSED [ 81%]
+tests/test_vigencia_documentos.py::test_backoffice_rechaza_rol_sin_permiso PASSED [ 87%]
+tests/test_vigencia_documentos.py::test_migracion_hu16_agrega_columnas_aditivamente_e_idempotente PASSED [ 93%]
+tests/test_vigencia_documentos.py::test_migracion_hu16_falla_si_no_existe_tabla_proveedores PASSED [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 16 passed, 2 warnings in 3.70s ========================

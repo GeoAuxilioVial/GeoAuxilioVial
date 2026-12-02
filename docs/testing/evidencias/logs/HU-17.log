@@ -1,0 +1,33 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial
+configfile: pytest.ini
+plugins: anyio-4.16.0
+collecting ... collected 13 items
+
+tests/test_ubicacion.py::test_coordenadas_validas PASSED                 [  7%]
+tests/test_ubicacion.py::test_latitud_fuera_de_rango_conserva_ubicacion_previa PASSED [ 15%]
+tests/test_ubicacion.py::test_longitud_fuera_de_rango_conserva_ubicacion_previa PASSED [ 23%]
+tests/test_ubicacion.py::test_coordenada_ausente PASSED                  [ 30%]
+tests/test_ubicacion.py::test_precision_negativa_conserva_ubicacion_previa PASSED [ 38%]
+tests/test_ubicacion.py::test_json_mal_formado PASSED                    [ 46%]
+tests/test_ubicacion.py::test_usuario_cliente_sin_rol_proveedor PASSED   [ 53%]
+tests/test_ubicacion.py::test_proveedor_no_habilitado[PENDIENTE] PASSED  [ 61%]
+tests/test_ubicacion.py::test_proveedor_no_habilitado[SUSPENDIDO] PASSED [ 69%]
+tests/test_ubicacion.py::test_token_ausente PASSED                       [ 76%]
+tests/test_ubicacion.py::test_timestamp_del_cliente_se_ignora PASSED     [ 84%]
+tests/test_ubicacion.py::test_ubicacion_persistida_para_busqueda_posterior PASSED [ 92%]
+tests/test_ubicacion.py::test_error_de_persistencia_no_confirma_cambio PASSED [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================= 13 passed, 2 warnings in 3.53s ========================

@@ -1,0 +1,411 @@
+﻿
+=================================== ERRORS ====================================
+_________________ ERROR collecting tests/test_asignaciones.py _________________
+tests\test_asignaciones.py:9: in <module>
+    from sqlalchemy import create_engine, func, select
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+___________ ERROR collecting tests/test_disponibilidad_proveedor.py ___________
+tests\test_disponibilidad_proveedor.py:7: in <module>
+    from sqlalchemy import create_engine, text
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+____________ ERROR collecting tests/test_documentos_requeridos.py _____________
+tests\test_documentos_requeridos.py:8: in <module>
+    from main import app
+main.py:8: in <module>
+    from app.api.routers import (
+app\api\routers\asignacion_router.py:3: in <module>
+    from sqlalchemy.orm import Session
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+__________________ ERROR collecting tests/test_hu01_roles.py __________________
+tests\test_hu01_roles.py:6: in <module>
+    from sqlalchemy import create_engine
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+_____________ ERROR collecting tests/test_hu02_tipos_vehiculo.py ______________
+tests\test_hu02_tipos_vehiculo.py:4: in <module>
+    from sqlalchemy import create_engine
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+___________ ERROR collecting tests/test_hu04_parametros_auxilio.py ____________
+tests\test_hu04_parametros_auxilio.py:4: in <module>
+    from sqlalchemy import create_engine
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+_________ ERROR collecting tests/test_hu06_tarifario_metodos_pago.py __________
+tests\test_hu06_tarifario_metodos_pago.py:8: in <module>
+    from sqlalchemy import create_engine, select
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+___________ ERROR collecting tests/test_hu11_registro_vehiculos.py ____________
+tests\test_hu11_registro_vehiculos.py:5: in <module>
+    from sqlalchemy import create_engine
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+____________________ ERROR collecting tests/test_perfil.py ____________________
+tests\test_perfil.py:9: in <module>
+    from app.core.database import SessionLocal
+app\core\database.py:2: in <module>
+    from sqlalchemy import create_engine
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+_________________ ERROR collecting tests/test_proveedores.py __________________
+tests\test_proveedores.py:7: in <module>
+    from sqlalchemy import create_engine, inspect, text
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+_____________ ERROR collecting tests/test_proveedores_cercanos.py _____________
+tests\test_proveedores_cercanos.py:7: in <module>
+    from sqlalchemy import create_engine
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+_____________ ERROR collecting tests/test_smoke_sqlite_archivo.py _____________
+tests\test_smoke_sqlite_archivo.py:8: in <module>
+    from app.core.database import get_db
+app\core\database.py:2: in <module>
+    from sqlalchemy import create_engine
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+__________________ ERROR collecting tests/test_ubicacion.py ___________________
+tests\test_ubicacion.py:6: in <module>
+    from app.core.database import SessionLocal
+app\core\database.py:2: in <module>
+    from sqlalchemy import create_engine
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+___________________ ERROR collecting tests/test_usuario.py ____________________
+tests\test_usuario.py:10: in <module>
+    from app.core.database import SessionLocal
+app\core\database.py:2: in <module>
+    from sqlalchemy import create_engine
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+_____________ ERROR collecting tests/test_vigencia_documentos.py ______________
+tests\test_vigencia_documentos.py:7: in <module>
+    from sqlalchemy import create_engine, text
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+_______________ ERROR collecting tests/test_zonas_cobertura.py ________________
+tests\test_zonas_cobertura.py:6: in <module>
+    from sqlalchemy import create_engine
+.venv\Lib\site-packages\sqlalchemy\__init__.py:13: in <module>
+    from .engine import AdaptedConnection as AdaptedConnection
+.venv\Lib\site-packages\sqlalchemy\engine\__init__.py:18: in <module>
+    from . import events as events
+.venv\Lib\site-packages\sqlalchemy\engine\events.py:19: in <module>
+    from .base import Connection
+.venv\Lib\site-packages\sqlalchemy\engine\base.py:30: in <module>
+    from .interfaces import BindTyping
+.venv\Lib\site-packages\sqlalchemy\engine\interfaces.py:38: in <module>
+    from ..sql.compiler import Compiled as Compiled
+.venv\Lib\site-packages\sqlalchemy\sql\__init__.py:14: in <module>
+    from .compiler import COLLECT_CARTESIAN_PRODUCTS as COLLECT_CARTESIAN_PRODUCTS
+.venv\Lib\site-packages\sqlalchemy\sql\compiler.py:615: in <module>
+    class InsertmanyvaluesSentinelOpts(FastIntFlag):
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1663: in __init__
+    sym = symbol(k, canonical=v)
+          ^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\sqlalchemy\util\langhelpers.py:1635: in __new__
+    raise TypeError(
+E   TypeError: Can't replace canonical symbol for '__firstlineno__' with new int value 615
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\formparsers.py:12
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\.venv\Lib\site-packages\starlette\formparsers.py:12: PendingDeprecationWarning: Please use `import python_multipart` instead.
+    import multipart
+
+.venv\Lib\site-packages\starlette\testclient.py:41
+  C:\Users\Sara Rivera\OneDrive - Unidades Tecnol¾gicas de Santander\Documentos\GeoAuxilioVial\.venv\Lib\site-packages\starlette\testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR tests/test_asignaciones.py - TypeError: Can't replace canonical symbol ...
+ERROR tests/test_disponibilidad_proveedor.py - TypeError: Can't replace canon...
+ERROR tests/test_documentos_requeridos.py - TypeError: Can't replace canonica...
+ERROR tests/test_hu01_roles.py - TypeError: Can't replace canonical symbol fo...
+ERROR tests/test_hu02_tipos_vehiculo.py - TypeError: Can't replace canonical ...
+ERROR tests/test_hu04_parametros_auxilio.py - TypeError: Can't replace canoni...
+ERROR tests/test_hu06_tarifario_metodos_pago.py - TypeError: Can't replace ca...
+ERROR tests/test_hu11_registro_vehiculos.py - TypeError: Can't replace canoni...
+ERROR tests/test_perfil.py - TypeError: Can't replace canonical symbol for '_...
+ERROR tests/test_proveedores.py - TypeError: Can't replace canonical symbol f...
+ERROR tests/test_proveedores_cercanos.py - TypeError: Can't replace canonical...
+ERROR tests/test_smoke_sqlite_archivo.py - TypeError: Can't replace canonical...
+ERROR tests/test_ubicacion.py - TypeError: Can't replace canonical symbol for...
+ERROR tests/test_usuario.py - TypeError: Can't replace canonical symbol for '...
+ERROR tests/test_vigencia_documentos.py - TypeError: Can't replace canonical ...
+ERROR tests/test_zonas_cobertura.py - TypeError: Can't replace canonical symb...
+!!!!!!!!!!!!!!!!!! Interrupted: 16 errors during collection !!!!!!!!!!!!!!!!!!!
+2 warnings, 16 errors in 10.41s
