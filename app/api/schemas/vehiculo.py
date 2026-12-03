@@ -41,4 +41,5 @@ def vehiculo_a_dict(vehiculo: Vehiculo) -> dict:
         "anio": vehiculo.anio,
         "tipoVehiculoId": vehiculo.tipo_vehiculo_id,
         "kilometraje": vehiculo.kilometraje,
+        "estadoOperativo": vehiculo.estado_operativo,
     }

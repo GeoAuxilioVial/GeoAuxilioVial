@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from app.api.routers import (
     asignacion_router,
+    solicitud_hu19_router,
     cierre_auxilio_router,
     documentos_requeridos_router,
     health,
@@ -24,6 +25,7 @@ from app.api.routers.tarifario_router import inicializar_hu06
 from app.core.config import settings
 from app.core.database import SessionLocal
 from app.core.errors import registrar_manejadores
+from app.core.migrations import migrar_estado_operativo_vehiculos
 from app.repositories import tipo_vehiculo_repository  # noqa: F401
 from app.services.asignacion_service import expirar_asignaciones_vencidas
 from app.services.documentos_requeridos_service import sembrar_documentos_base
@@ -89,6 +91,7 @@ registrar_manejadores(app)
 
 app.include_router(health.router)
 app.include_router(asignacion_router.router)
+app.include_router(solicitud_hu19_router.router)
 app.include_router(cierre_auxilio_router.router)
 app.include_router(roles.router)
 app.include_router(parametros_auxilio.router)
@@ -102,6 +105,7 @@ app.include_router(proveedor_router.router)
 app.include_router(proveedor_router.backoffice_router)
 app.include_router(zonas_cobertura_router.router)
 
+migrar_estado_operativo_vehiculos()
 inicializar_catalogo()
 inicializar_parametros_auxilio()
 inicializar_hu06()

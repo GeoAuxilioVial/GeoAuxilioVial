@@ -75,6 +75,12 @@ class VehiculoRepository:
         vehiculo.tipo_vehiculo_id = tipo_vehiculo_id
         return self._guardar(vehiculo)
 
+    def marcar_varado(self, vehiculo: Vehiculo) -> Vehiculo:
+        """Marca el vehiculo como varado sin confirmar la transaccion."""
+        vehiculo.estado_operativo = "VARADO"
+        self.db.flush()
+        return vehiculo
+
     def _guardar(self, vehiculo: Vehiculo) -> Vehiculo:
         try:
             self.db.commit()
