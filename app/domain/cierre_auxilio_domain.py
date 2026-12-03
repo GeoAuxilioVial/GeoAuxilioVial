@@ -66,3 +66,53 @@ class AuditoriaCierreAuxilio(Base):
     evento: Mapped[str] = mapped_column(String(40), nullable=False)
     fecha: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     observacion: Mapped[str | None] = mapped_column(String(500), nullable=True)
+
+class EventoPagoOutbox(Base):
+    """Evento persistente para solicitar la liberación del pago (HU-22)."""
+
+    __tablename__ = "eventos_pago_outbox"
+    __table_args__ = (
+        Index(
+            "uq_evento_pago_solicitud_tipo",
+            "solicitud_id",
+            "tipo_evento",
+            unique=True,
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        autoincrement=True,
+    )
+    solicitud_id: Mapped[int] = mapped_column(
+        ForeignKey("solicitudes_auxilio.id"),
+        nullable=False,
+        index=True,
+    )
+    tipo_evento: Mapped[str] = mapped_column(
+        String(60),
+        nullable=False,
+    )
+    estado: Mapped[str] = mapped_column(
+        String(30),
+        nullable=False,
+        default="PENDIENTE",
+    )
+    intentos: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        default=0,
+    )
+    creado_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+    )
+    procesado_en: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True),
+        nullable=True,
+    )
+    ultimo_error: Mapped[str | None] = mapped_column(
+        String(500),
+        nullable=True,
+    )
