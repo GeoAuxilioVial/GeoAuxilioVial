@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.domain.auxilio_domain import AsignacionAuxilio, SolicitudAuxilio
 from app.domain.cierre_auxilio_domain import (
     AuditoriaCierreAuxilio,
+    EventoPagoOutbox,
     RegistroCierreAuxilio,
 )
 from app.domain.proveedor_domain import Proveedor
@@ -137,3 +138,21 @@ def guardar_auditoria(
     db.add(auditoria)
     db.flush()
     return auditoria
+
+
+def guardar_evento_pago(
+    db: Session,
+    solicitud_id: int,
+    fecha: datetime,
+) -> EventoPagoOutbox:
+    """Registra la solicitud de liberación de pago para procesamiento posterior."""
+    evento = EventoPagoOutbox(
+        solicitud_id=solicitud_id,
+        tipo_evento="SOLICITAR_LIBERACION_PAGO",
+        estado="PENDIENTE",
+        intentos=0,
+        creado_en=fecha,
+    )
+    db.add(evento)
+    db.flush()
+    return evento

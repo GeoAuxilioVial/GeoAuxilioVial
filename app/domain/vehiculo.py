@@ -40,3 +40,9 @@ class Vehiculo(Base):
         index=True,
     )
     activo: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    estado_operativo: Mapped[str] = mapped_column(
+        String(20),
+        nullable=False,
+        default="OPERATIVO",
+        server_default=text("'OPERATIVO'"),
+    )

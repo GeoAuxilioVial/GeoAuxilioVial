@@ -1,4 +1,4 @@
-﻿"""Reglas de negocio para finalizacion y cierre de auxilio (HU-22)."""
+"""Reglas de negocio para finalizacion y cierre de auxilio (HU-22)."""
 import re
 from datetime import datetime
 
@@ -133,28 +133,28 @@ def confirmar_cierre(
     if solicitud is None or solicitud.cliente_id != usuario_id:
         raise ErrorNegocio(404, "Recurso no encontrado")
 
-    if solicitud.estado != "ACEPTADA":
-        raise ErrorNegocio(
-            409,
-            "La solicitud no se encuentra en un estado que permita el cierre",
-            {"codigo": "TRANSICION_INVALIDA"},
-        )
-
     registro = repo.obtener_registro(db, solicitud_pk)
-    if registro is None:
-        raise ErrorNegocio(
-            409,
-            "El proveedor todavía no ha registrado la finalización del servicio",
-            {"codigo": "FINALIZACION_PENDIENTE"},
-        )
 
-    if registro.cliente_confirmo_en is not None:
+    if registro is not None and registro.cliente_confirmo_en is not None:
         raise ErrorNegocio(
             409,
             "El cierre del servicio ya fue confirmado",
             {"codigo": "CIERRE_DUPLICADO"},
         )
 
+    if solicitud.estado != "ACEPTADA":
+        raise ErrorNegocio(
+            422,
+            "La solicitud no se encuentra en un estado que permita el cierre",
+            {"codigo": "TRANSICION_INVALIDA"},
+        )
+
+    if registro is None:
+        raise ErrorNegocio(
+            409,
+            "El proveedor todavía no ha registrado la finalización del servicio",
+            {"codigo": "FINALIZACION_PENDIENTE"},
+        )
     ahora = _ahora()
     try:
         if not repo.confirmar_cierre(
@@ -184,6 +184,12 @@ def confirmar_cierre(
                 {"codigo": "TRANSICION_INVALIDA"},
             )
 
+        repo.guardar_evento_pago(
+            db,
+            solicitud_pk,
+            ahora,
+        )
+
         repo.guardar_auditoria(
             db,
             solicitud_pk,
@@ -203,5 +209,6 @@ def confirmar_cierre(
     return {
         "solicitudId": solicitud.solicitud_id,
         "estadoServicio": "COMPLETADO",
+        "estadoPago": "PENDIENTE_LIBERACION",
         "clienteConfirmoEn": ahora.isoformat(timespec="seconds"),
     }

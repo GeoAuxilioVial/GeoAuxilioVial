@@ -43,6 +43,6 @@ def confirmar_cierre(
     )
     return sobre(
         True,
-        "Cierre del servicio confirmado",
+        "Cierre registrado; pago en proceso",
         resultado,
     )
